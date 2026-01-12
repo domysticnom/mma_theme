@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "hero": {
+      "type": "vg-hero-modern",
+      "settings": {
+        "badge_text": "NEW COLLECTION 2025",
+        "title_line_1": "UNLEASH YOUR",
+        "title_line_2": "INNER WARRIOR",
+        "subtitle": "Professional MMA gear engineered for champions. Built for the fight, designed for victory.",
+        "cta_primary_text": "SHOP COLLECTION",
+        "cta_primary_link": "/collections/all",
+        "cta_secondary_text": "WATCH VIDEO",
+        "cta_secondary_link": "#",
+        "enable_floating_cards": true
+      },
+      "blocks": {
+        "product_1": {
+          "type": "floating_product",
+          "settings": {
+            "product": "pro-fight-gloves"
+          }
+        },
+        "product_2": {
+          "type": "floating_product",
+          "settings": {
+            "product": "combat-shorts"
+          }
+        },
+        "product_3": {
+          "type": "floating_product",
+          "settings": {
+            "product": "elite-shin-guards"
+          }
+        }
+      }
+    },
+    "featured_collection": {
+      "type": "vg-product-grid",
+      "settings": {
+        "section_label": "FIGHTER'S CHOICE",
+        "section_title": "BESTSELLING GEAR",
+        "collection": "bestsellers",
+        "products_to_show": 4,
+        "enable_quick_add": true,
+        "show_badges": true,
+        "show_wishlist": true
+      }
+    },
+    "collections": {
+      "type": "vg-collections-showcase",
+      "settings": {
+        "section_label": "EXPLORE",
+        "section_title": "SHOP BY CATEGORY",
+        "collections_to_show": 6,
+        "show_descriptions": false,
+        "show_view_all_button": true,
+        "view_all_text": "VIEW ALL COLLECTIONS"
+      }
+    },
+    "newsletter": {
+      "type": "vg-newsletter",
+      "settings": {
+        "title": "JOIN THE FIGHT CLUB",
+        "subtitle": "Get exclusive access to new drops, fighter tips, and 15% off your first order",
+        "button_text": "SUBSCRIBE",
+        "background_color": "charcoal",
+        "text_color": "white"
+      }
+    }
+  },
+  "order": ["hero", "featured_collection", "collections", "newsletter"]
+}

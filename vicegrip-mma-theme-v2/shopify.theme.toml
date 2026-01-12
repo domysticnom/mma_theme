@@ -1,0 +1,25 @@
+# Shopify Theme Configuration for VICEGRIP MMA
+
+# Development environment
+[environments.development]
+theme = "VICEGRIP MMA - Development"
+store = "domsdesigndev.myshopify.com"
+
+# Staging environment  
+[environments.staging]
+theme = "VICEGRIP MMA - Staging"
+store = "domsdesigndev.myshopify.com"
+
+# Production environment
+[environments.production]
+theme = "VICEGRIP MMA - Live"
+store = "domsdesigndev.myshopify.com"
+
+# Theme Check configuration
+[theme_check]
+enabled = true
+ignore = [
+  "node_modules/**",
+  "dist/**",
+  "*.orig"
+]

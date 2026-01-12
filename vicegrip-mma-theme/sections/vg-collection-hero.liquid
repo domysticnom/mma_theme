@@ -1,0 +1,293 @@
+{% comment %}
+  VICEGRIP MMA Collection Hero Section
+  Displays collection title, description, and image with overlay
+{% endcomment %}
+
+{%- liquid
+  assign collection_image = collection.image | default: collection.products.first.featured_image
+  assign overlay_opacity = section.settings.overlay_opacity | default: 0.3
+  assign text_alignment = section.settings.text_alignment | default: 'center'
+  assign badge_text = section.settings.badge_text | default: 'FIGHT GEAR'
+  assign title_style = section.settings.title_style | default: 'large'
+-%}
+
+<section class="vg-collection-hero" data-section-id="{{ section.id }}" data-section-type="vg-collection-hero">
+  <div class="vg-collection-hero__container">
+    {%- if collection_image and section.settings.show_collection_image -%}
+      <div class="vg-collection-hero__image-container">
+        <img 
+          src="{{ collection_image | image_url: width: 1920 }}"
+          alt="{{ collection.title | escape }}"
+          class="vg-collection-hero__image"
+          loading="lazy"
+          width="{{ collection_image.width }}"
+          height="{{ collection_image.height }}"
+        >
+        <div class="vg-collection-hero__overlay" style="opacity: {{ overlay_opacity }};"></div>
+      </div>
+    {%- endif -%}
+    
+    <div class="vg-collection-hero__content vg-collection-hero__content--{{ text_alignment }}">
+      <div class="vg-collection-hero__content-inner">
+        {%- if badge_text != blank -%}
+          <div class="vg-collection-hero__badge">
+            <span class="vg-collection-hero__badge-text">{{ badge_text }}</span>
+          </div>
+        {%- endif -%}
+        
+        <h1 class="vg-collection-hero__title vg-collection-hero__title--{{ title_style }}">
+          {{ collection.title | upcase }}
+        </h1>
+        
+        {%- if collection.description != blank and section.settings.show_collection_description -%}
+          <div class="vg-collection-hero__description">
+            {{ collection.description | truncate: 200 }}
+          </div>
+        {%- endif -%}
+        
+        <div class="vg-collection-hero__meta">
+          <span class="vg-collection-hero__product-count">
+            {{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vg-collection-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    background: var(--vg-color-charcoal);
+    overflow: hidden;
+  }
+  
+  .vg-collection-hero__container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .vg-collection-hero__image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  
+  .vg-collection-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .vg-collection-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--vg-color-true-black);
+    z-index: 2;
+  }
+  
+  .vg-collection-hero__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: var(--vg-spacing-xxl) var(--vg-spacing-lg);
+    text-align: center;
+  }
+  
+  .vg-collection-hero__content--left {
+    text-align: left;
+  }
+  
+  .vg-collection-hero__content--right {
+    text-align: right;
+  }
+  
+  .vg-collection-hero__content-inner {
+    max-width: var(--vg-container-max-width);
+    margin: 0 auto;
+  }
+  
+  .vg-collection-hero__badge {
+    display: inline-block;
+    margin-bottom: var(--vg-spacing-md);
+  }
+  
+  .vg-collection-hero__badge-text {
+    background: var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-xs) var(--vg-spacing-sm);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    border: 2px solid var(--vg-color-blood);
+    transition: all var(--vg-transition-fast);
+  }
+  
+  .vg-collection-hero__badge:hover .vg-collection-hero__badge-text {
+    background: transparent;
+    color: var(--vg-color-blood);
+  }
+  
+  .vg-collection-hero__title {
+    color: var(--vg-color-pure-white);
+    font-family: var(--vg-font-family-display);
+    font-weight: var(--vg-font-weight-black);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    margin-bottom: var(--vg-spacing-md);
+    line-height: 1.1;
+  }
+  
+  .vg-collection-hero__title--large {
+    font-size: clamp(48px, 8vw, 120px);
+  }
+  
+  .vg-collection-hero__title--medium {
+    font-size: clamp(36px, 6vw, 80px);
+  }
+  
+  .vg-collection-hero__title--small {
+    font-size: clamp(24px, 4vw, 60px);
+  }
+  
+  .vg-collection-hero__description {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-lg);
+    line-height: 1.6;
+    margin-bottom: var(--vg-spacing-lg);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .vg-collection-hero__content--left .vg-collection-hero__description {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  
+  .vg-collection-hero__content--right .vg-collection-hero__description {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  
+  .vg-collection-hero__meta {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-base);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+  }
+  
+  .vg-collection-hero__product-count {
+    font-weight: var(--vg-font-weight-bold);
+  }
+  
+  @media (max-width: 768px) {
+    .vg-collection-hero {
+      min-height: 50vh;
+    }
+    
+    .vg-collection-hero__content {
+      padding: var(--vg-spacing-xl) var(--vg-spacing-md);
+    }
+    
+    .vg-collection-hero__content--left,
+    .vg-collection-hero__content--right {
+      text-align: center;
+    }
+    
+    .vg-collection-hero__content--left .vg-collection-hero__description,
+    .vg-collection-hero__content--right .vg-collection-hero__description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Hero",
+  "tag": "section",
+  "class": "vg-collection-hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.3
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "FIGHT GEAR"
+    },
+    {
+      "type": "select",
+      "id": "title_style",
+      "label": "Title style",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "large"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,164 @@
+{% comment %}
+  VICEGRIP MMA - Floating Products Section
+  Shows floating product cards over the hero section
+{% endcomment %}
+
+{%- style -%}
+  .floating-products-{{ section.id }} {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .floating-card-{{ section.id }} {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+    max-width: 200px;
+    text-align: center;
+  }
+
+  .floating-card-{{ section.id }}:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .floating-card-{{ section.id }}:nth-child(3) {
+    animation-delay: 1s;
+  }
+
+  .floating-card-{{ section.id }}:hover {
+    transform: translateY(-15px);
+    border-color: var(--vg-blood);
+    box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+  }
+
+  .floating-card-{{ section.id }} img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  }
+
+  .floating-card-{{ section.id }} .title {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+    color: var(--vg-white);
+  }
+
+  .floating-card-{{ section.id }} .price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--vg-blood);
+  }
+
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0); 
+    }
+    50% { 
+      transform: translateY(-10px); 
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .floating-products-{{ section.id }} {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      transform: none;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding: 0 2rem;
+    }
+
+    .floating-card-{{ section.id }} {
+      min-width: 140px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="floating-products-{{ section.id }}">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'floating_product' -%}
+        {%- assign product = all_products[block.settings.product] -%}
+        {%- if product != blank -%}
+          <div class="floating-card-{{ section.id }}" {{ block.shopify_attributes }}>
+            <a href="{{ product.url }}">
+              {%- if product.featured_image -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 200
+                  | image_tag:
+                    loading: 'lazy',
+                    alt: product.featured_image.alt | default: product.title
+                }}
+              {%- endif -%}
+              <div class="title">{{ product.title | truncate: 20 }}</div>
+              <div class="price">{{ product.price | money }}</div>
+            </a>
+          </div>
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "VG Floating Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Floating Product Cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Display floating product cards over the hero section. Best used with 3 products."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "floating_product",
+      "name": "Floating Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VG Floating Products",
+      "blocks": [
+        {
+          "type": "floating_product"
+        },
+        {
+          "type": "floating_product"
+        },
+        {
+          "type": "floating_product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

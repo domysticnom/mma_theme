@@ -1,0 +1,164 @@
+{% if section.settings.enable_announcement_bar %}
+  <div class="vg-announcement-bar" id="announcement-{{ section.id }}">
+    <div class="vg-container">
+      <div class="vg-announcement-content">
+        {% if section.settings.announcement_text != blank %}
+          <p class="vg-announcement-text">{{ section.settings.announcement_text }}</p>
+        {% endif %}
+        
+        {% if section.settings.announcement_link != blank and section.settings.announcement_link_text != blank %}
+          <a href="{{ section.settings.announcement_link }}" class="vg-announcement-link">
+            {{ section.settings.announcement_link_text }}
+          </a>
+        {% endif %}
+      </div>
+      
+      {% if section.settings.show_close_button %}
+        <button class="vg-announcement-close" aria-label="Close announcement">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_announcement_bar",
+      "label": "Enable Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "🔥 NEW FIGHT GEAR DROP - LIMITED STOCK AVAILABLE 🔥"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement Link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_link_text",
+      "label": "Link Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close_button",
+      "label": "Show Close Button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #announcement-{{ section.id }} {
+    background: var(--vg-blood);
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .vg-announcement-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .vg-announcement-text {
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+  
+  .vg-announcement-link {
+    color: var(--vg-white);
+    text-decoration: underline;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: all var(--vg-transition-base);
+  }
+  
+  .vg-announcement-link:hover {
+    color: var(--vg-crimson);
+    text-decoration: none;
+  }
+  
+  .vg-announcement-close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--vg-white);
+    cursor: pointer;
+    padding: 4px;
+    transition: all var(--vg-transition-base);
+  }
+  
+  .vg-announcement-close:hover {
+    color: var(--vg-crimson);
+    transform: translateY(-50%) scale(1.1);
+  }
+  
+  @media (max-width: 768px) {
+    .vg-announcement-content {
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .vg-announcement-text {
+      font-size: 12px;
+    }
+    
+    .vg-announcement-close {
+      right: 15px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const announcementBar = document.getElementById('announcement-{{ section.id }}');
+    const closeBtn = announcementBar?.querySelector('.vg-announcement-close');
+    
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        announcementBar.style.display = 'none';
+        localStorage.setItem('vg_announcement_closed', 'true');
+      });
+    }
+    
+    // Check if user previously closed announcement
+    if (localStorage.getItem('vg_announcement_closed') === 'true') {
+      announcementBar.style.display = 'none';
+    }
+  });
+</script>

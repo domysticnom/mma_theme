@@ -1,0 +1,267 @@
+{% comment %}
+  VICEGRIP MMA Collections Showcase Section
+  Follows Shopify theme development standards
+  Uses dynamic collections from Shopify admin
+{% endcomment %}
+
+<section class="vg-collections-showcase" id="collections-{{ section.id }}">
+  <div class="vg-container">
+    <div class="vg-section-header">
+      {% if section.settings.section_label != blank %}
+        <div class="vg-section-label">{{ section.settings.section_label | upcase }}</div>
+      {% endif %}
+      
+      {% if section.settings.section_title != blank %}
+        <h2 class="vg-section-title">{{ section.settings.section_title | upcase }}</h2>
+      {% endif %}
+    </div>
+    
+    <div class="vg-collections-grid">
+      {%- for collection in collections limit: section.settings.collections_to_show -%}
+        <div class="vg-collection-card">
+          <a href="{{ collection.url }}" class="vg-collection-link">
+            <div class="vg-collection-image-container">
+              {%- if collection.image -%}
+                {{ collection.image | image_url: width: 600 | image_tag: 
+                   alt: collection.title,
+                   class: 'vg-collection-image',
+                   loading: 'lazy'
+                }}
+              {%- else -%}
+                <div class="vg-collection-placeholder">
+                  <span>{{ collection.title | upcase | truncate: 20 }}</span>
+                </div>
+              {%- endif -%}
+              
+              <div class="vg-collection-overlay">
+                <div class="vg-collection-overlay-content">
+                  <span class="vg-collection-count">{{ collection.all_products_count }} PRODUCTS</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="vg-collection-info">
+              <h3 class="vg-collection-title">{{ collection.title | upcase }}</h3>
+              {%- if collection.description != blank and section.settings.show_descriptions -%}
+                <p class="vg-collection-description">{{ collection.description | strip_html | truncate: 100 }}</p>
+              {%- endif -%}
+            </div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+    
+    {%- if section.settings.show_view_all_button -%}
+      <div class="vg-section-footer">
+                 <a href="/collections/all" class="vg-btn vg-btn--outline">
+          {{ section.settings.view_all_text | default: 'VIEW ALL COLLECTIONS' | upcase }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .vg-collections-showcase {
+    padding: var(--vg-section-padding);
+    background: var(--vg-black);
+  }
+  
+  .vg-section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .vg-section-label {
+    color: var(--vg-blood);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  
+  .vg-section-title {
+    font-size: var(--vg-h2);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: -3px;
+  }
+  
+  .vg-collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--vg-grid-gap);
+    margin-bottom: 60px;
+  }
+  
+  .vg-collection-card {
+    background: var(--vg-charcoal);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all var(--vg-transition-slow);
+  }
+  
+  .vg-collection-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--vg-blood);
+    box-shadow: var(--vg-shadow-blood);
+  }
+  
+  .vg-collection-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .vg-collection-image-container {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+  }
+  
+  .vg-collection-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--vg-transition-slow);
+  }
+  
+  .vg-collection-card:hover .vg-collection-image {
+    transform: scale(1.1);
+  }
+  
+  .vg-collection-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--vg-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vg-steel);
+    font-size: 18px;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .vg-collection-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(139, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity var(--vg-transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .vg-collection-card:hover .vg-collection-overlay {
+    opacity: 1;
+  }
+  
+  .vg-collection-overlay-content {
+    text-align: center;
+  }
+  
+  .vg-collection-count {
+    color: var(--vg-white);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  .vg-collection-info {
+    padding: 20px;
+  }
+  
+  .vg-collection-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  
+  .vg-collection-description {
+    color: var(--vg-steel);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .vg-section-footer {
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .vg-collections-showcase {
+      padding: var(--vg-section-padding-mobile);
+    }
+    
+    .vg-collections-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .vg-section-title {
+      font-size: clamp(24px, 5vw, var(--vg-h2));
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collections Showcase",
+  "tag": "section",
+  "class": "vg-collections-showcase-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label",
+      "default": "EXPLORE"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "range",
+      "id": "collections_to_show",
+      "label": "Number of Collections",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_descriptions",
+      "label": "Show Collection Descriptions",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_button",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Button Text",
+      "default": "VIEW ALL COLLECTIONS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections Showcase",
+      "category": "VICEGRIP MMA"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+# Theme Check Configuration for VICEGRIP MMA
+extends: :recommended
+
+# Ignore certain directories
+ignore:
+  - node_modules/**
+  - dist/**
+  - .git/**
+
+# Rule configurations
+DisableSpecificRules:
+  enabled: false
+
+# Performance thresholds
+PerformanceMetrics:
+  enabled: true
+  thresholds:
+    javascript_size: 100000  # 100KB
+    css_size: 50000         # 50KB
+    liquid_size: 20000      # 20KB
+
+# Accessibility settings
+AccessibilityCheck:
+  enabled: true
+
+# Translation checks
+TranslationCheck:
+  enabled: true
+
+# Liquid syntax
+LiquidSyntax:
+  enabled: true
+  
+# Asset optimization
+AssetOptimization:
+  enabled: true

@@ -1,0 +1,304 @@
+<section class="vg-product-grid-section" id="product-grid-{{ section.id }}">
+  <div class="vg-container">
+    <!-- Section Header -->
+    <div class="vg-section-header">
+      {% if section.settings.section_label != blank %}
+        <div class="vg-section-label">{{ section.settings.section_label }}</div>
+      {% endif %}
+      
+      {% if section.settings.section_title != blank %}
+        <h2 class="vg-section-title">{{ section.settings.section_title }}</h2>
+      {% endif %}
+      
+      {% if section.settings.section_description != blank %}
+        <p class="vg-section-description">{{ section.settings.section_description }}</p>
+      {% endif %}
+    </div>
+    
+    <!-- Products -->
+    {% assign collection = collections[section.settings.collection] %}
+    
+    {% if section.settings.collection != blank and collection != blank %}
+      <!-- Show Selected Collection Products -->
+      <div class="vg-product-grid vg-grid vg-grid--{{ section.settings.products_to_show }}" 
+           data-collection="{{ collection.handle }}">
+        {% for product in collection.products limit: section.settings.products_to_show %}
+          {% render 'vg-product-card-modern', 
+             product: product,
+             show_badges: section.settings.show_badges,
+             show_quick_add: section.settings.enable_quick_add,
+             show_wishlist: section.settings.show_wishlist,
+             lazy_load: true
+          %}
+        {% endfor %}
+      </div>
+      
+      <!-- View All Button for Collection -->
+      {% if section.settings.show_view_all_button %}
+        <div class="vg-section-footer">
+          <a href="{{ collection.url }}" class="vg-btn vg-btn--outline">
+            VIEW ALL {{ collection.title | upcase }}
+          </a>
+        </div>
+      {% endif %}
+      
+    {% elsif section.settings.collection == blank %}
+      <!-- Show All Products (No Collection Selected) -->
+      <div class="vg-product-grid vg-grid vg-grid--{{ section.settings.products_to_show }}" 
+           data-collection="all">
+        {% for product in collections.all.products limit: section.settings.products_to_show %}
+          {% render 'vg-product-card-modern', 
+             product: product,
+             show_badges: section.settings.show_badges,
+             show_quick_add: section.settings.enable_quick_add,
+             show_wishlist: section.settings.show_wishlist,
+             lazy_load: true
+          %}
+        {% endfor %}
+      </div>
+      
+      <!-- View All Button for All Products -->
+      {% if section.settings.show_view_all_button %}
+        <div class="vg-section-footer">
+          <a href="/collections/all" class="vg-btn vg-btn--outline">
+            VIEW ALL PRODUCTS
+          </a>
+        </div>
+      {% endif %}
+      
+    {% else %}
+      <!-- Collection Not Found Error -->
+      <div class="vg-no-collection">
+        <h3>Collection "{{ section.settings.collection }}" not found</h3>
+        <p>Please select a valid collection in the theme settings or create the "{{ section.settings.collection }}" collection in your Shopify admin.</p>
+        
+        {% comment %} Show available collections for debugging {% endcomment %}
+        {% if collections.size > 0 %}
+          <details style="margin-top: 20px; color: #999;">
+            <summary>Available Collections ({{ collections.size }})</summary>
+            <ul style="margin-top: 10px; padding-left: 20px;">
+              {% for collection in collections %}
+                <li>{{ collection.title }} (handle: "{{ collection.handle }}")</li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label",
+      "default": "FEATURED"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "BESTSELLING PRODUCTS"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Section Description"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable Quick Add to Cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show Product Badges",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist Button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_button",
+      "label": "Show View All Button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Grid",
+      "settings": {
+        "section_label": "FEATURED",
+        "section_title": "BESTSELLING PRODUCTS",
+        "products_to_show": 4
+      }
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #product-grid-{{ section.id }} {
+    padding: var(--vg-section-padding);
+    background: var(--vg-black);
+  }
+  
+  /* Section Header */
+  .vg-section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .vg-section-label {
+    display: inline-block;
+    background: var(--vg-blood);
+    color: var(--vg-white);
+    padding: 8px 20px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  }
+  
+  .vg-section-title {
+    font-size: var(--vg-h2);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+    color: var(--vg-white);
+  }
+  
+  .vg-section-description {
+    font-size: 18px;
+    color: var(--vg-steel);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  /* Product Grid */
+  .vg-product-grid {
+    margin-bottom: 60px;
+  }
+  
+  /* Grid Layouts */
+  .vg-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .vg-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .vg-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .vg-grid--6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .vg-grid--8 {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  
+  .vg-grid--12 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  /* Section Footer */
+  .vg-section-footer {
+    text-align: center;
+  }
+  
+  /* No Collection */
+  .vg-no-collection {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--vg-steel);
+  }
+  
+  .vg-no-collection p {
+    margin-bottom: 10px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .vg-grid--4,
+    .vg-grid--6,
+    .vg-grid--8,
+    .vg-grid--12 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    #product-grid-{{ section.id }} {
+      padding: var(--vg-section-padding-mobile);
+    }
+    
+    .vg-section-header {
+      margin-bottom: 40px;
+    }
+    
+    .vg-section-title {
+      font-size: clamp(24px, 5vw, 48px);
+      letter-spacing: -1px;
+    }
+    
+    .vg-section-description {
+      font-size: 16px;
+    }
+    
+    .vg-grid--2,
+    .vg-grid--3,
+    .vg-grid--4,
+    .vg-grid--6,
+    .vg-grid--8,
+    .vg-grid--12 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .vg-product-grid {
+      margin-bottom: 40px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .vg-grid--2,
+    .vg-grid--3,
+    .vg-grid--4,
+    .vg-grid--6,
+    .vg-grid--8,
+    .vg-grid--12 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,245 @@
+<header class="vg-header" id="header-{{ section.id }}">
+  <div class="vg-container">
+    <div class="vg-header-content">
+      <!-- Logo -->
+      <div class="vg-header-logo">
+        {% if section.settings.logo != blank %}
+          <a href="{{ routes.root_url }}" class="vg-logo-link">
+            {{ section.settings.logo | image_url: width: 200 | image_tag:
+               alt: shop.name,
+               class: 'vg-logo-image'
+            }}
+          </a>
+        {% else %}
+          <a href="{{ routes.root_url }}" class="vg-logo-text">
+            <span class="vg-logo-primary">VICEGRIP</span>
+            <span class="vg-logo-secondary">MMA</span>
+          </a>
+        {% endif %}
+      </div>
+      
+             <!-- Desktop Navigation -->
+       <div class="vg-header-nav">
+         {% render 'vg-navigation' %}
+       </div>
+      
+      <!-- Header Actions -->
+      <div class="vg-header-actions">
+        <!-- Search -->
+        {% if section.settings.enable_search %}
+          <button class="vg-header-search-btn" data-search-toggle aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+        {% endif %}
+        
+        <!-- Account -->
+        {% if section.settings.enable_account %}
+          <a href="{{ routes.account_url }}" class="vg-header-account-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+        {% endif %}
+        
+                 <!-- Wishlist -->
+         {% if section.settings.enable_wishlist %}
+           <a href="{{ routes.page_url | append: '/wishlist' }}" class="vg-header-wishlist-btn" aria-label="Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="vg-wishlist-count" id="wishlistCount">0</span>
+          </a>
+        {% endif %}
+        
+        <!-- Cart -->
+        <button class="vg-header-cart-btn" data-cart-toggle aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="vg-cart-count" id="cartCount">{{ cart.item_count }}</span>
+        </button>
+        
+        <!-- Mobile Menu Button -->
+        <button class="vg-mobile-menu-btn" aria-label="Toggle mobile menu">
+          <span class="vg-hamburger-line"></span>
+          <span class="vg-hamburger-line"></span>
+          <span class="vg-hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Search Overlay -->
+  {% if section.settings.enable_search %}
+    <div class="vg-search-overlay" id="searchOverlay">
+      <div class="vg-search-content">
+                 <form action="{{ routes.search_url }}" method="get" class="vg-search-form">
+          <div class="vg-search-input-wrapper">
+            <input type="search" 
+                   name="q" 
+                   placeholder="Search for fight gear..." 
+                   class="vg-search-input"
+                   autocomplete="off">
+            <button type="submit" class="vg-search-submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <button class="vg-search-close" data-search-toggle aria-label="Close search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  {% endif %}
+  
+  <!-- Mobile Menu -->
+  <div class="vg-mobile-menu" id="mobileMenu">
+    <div class="vg-mobile-menu-overlay"></div>
+    <div class="vg-mobile-menu-content">
+      <div class="vg-mobile-menu-header">
+        <div class="vg-mobile-menu-logo">
+          {% if section.settings.logo != blank %}
+            {{ section.settings.logo | image_url: width: 150 | image_tag:
+               alt: shop.name,
+               class: 'vg-logo-image'
+            }}
+          {% else %}
+            <span class="vg-logo-text">
+              <span class="vg-logo-primary">VICEGRIP</span>
+              <span class="vg-logo-secondary">MMA</span>
+            </span>
+          {% endif %}
+        </div>
+        <button class="vg-mobile-menu-close" aria-label="Close mobile menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      
+             <nav class="vg-mobile-nav">
+         {% render 'vg-navigation' %}
+       </nav>
+      
+      <div class="vg-mobile-menu-footer">
+        {% if section.settings.enable_account %}
+          <a href="{{ routes.account_url }}" class="vg-mobile-account-link">ACCOUNT</a>
+        {% endif %}
+                 {% if section.settings.enable_wishlist %}
+                       <a href="{{ routes.page_url | append: '/wishlist' }}" class="vg-mobile-wishlist-link">WISHLIST</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="vg-mobile-menu-overlay"></div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const header = document.getElementById('header-{{ section.id }}');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    // Search toggle
+    document.querySelectorAll('[data-search-toggle]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        searchOverlay.classList.toggle('open');
+        if (searchOverlay.classList.contains('open')) {
+          searchOverlay.querySelector('.vg-search-input').focus();
+        }
+      });
+    });
+    
+    // Mobile menu toggle
+    document.querySelectorAll('.vg-mobile-menu-btn, .vg-mobile-menu-close').forEach(btn => {
+      btn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('open');
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      });
+    });
+    
+    // Close mobile menu on overlay click
+    document.querySelector('.vg-mobile-menu-overlay')?.addEventListener('click', function() {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    
+    // Sticky header behavior
+    {% if section.settings.sticky_header %}
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      if (scrollTop > 100) {
+        if (scrollTop > lastScrollTop) {
+          // Scrolling down
+          header.classList.add('header-hidden');
+        } else {
+          // Scrolling up
+          header.classList.remove('header-hidden');
+        }
+      } else {
+        header.classList.remove('header-hidden');
+      }
+      
+      lastScrollTop = scrollTop;
+    });
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "header",
+  "class": "vg-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_account",
+      "label": "Enable account",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_wishlist",
+      "label": "Enable wishlist",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Sticky header",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

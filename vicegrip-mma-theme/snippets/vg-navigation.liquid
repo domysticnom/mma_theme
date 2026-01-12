@@ -1,0 +1,31 @@
+{% comment %}
+  VICEGRIP MMA Navigation Snippet
+  Follows Shopify theme development standards
+  Uses dynamic navigation from Shopify admin
+{% endcomment %}
+
+{%- if linklists.main-menu.links.size > 0 -%}
+  <nav class="vg-navigation" role="navigation" aria-label="Main navigation">
+    <ul class="vg-nav-list">
+      {%- for link in linklists.main-menu.links -%}
+        <li class="vg-nav-item{% if link.active %} vg-nav-item--active{% endif %}{% if link.links.size > 0 %} vg-nav-item--has-dropdown{% endif %}">
+          <a href="{{ link.url }}" class="vg-nav-link{% if link.active %} vg-nav-link--active{% endif %}">
+            {{ link.title | upcase }}
+          </a>
+          
+          {%- if link.links.size > 0 -%}
+            <div class="vg-nav-dropdown">
+              <div class="vg-nav-dropdown-content">
+                {%- for child_link in link.links -%}
+                  <a href="{{ child_link.url }}" class="vg-nav-dropdown-link{% if child_link.active %} vg-nav-dropdown-link--active{% endif %}">
+                    {{ child_link.title | upcase }}
+                  </a>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

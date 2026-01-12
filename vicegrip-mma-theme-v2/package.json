@@ -1,0 +1,59 @@
+{
+  "name": "vicegrip-mma-theme",
+  "version": "2.0.0",
+  "description": "VICEGRIP MMA - Premium Shopify theme for MMA gear and equipment",
+  "main": "assets/theme.js",
+  "scripts": {
+    "dev": "shopify theme dev --environment=development",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass assets/scss:assets --style=compressed --no-source-map",
+    "build:js": "webpack --mode=production",
+    "test": "npm run lint && npm run theme-check",
+    "lint": "eslint assets/*.js --fix",
+    "lint:css": "stylelint assets/*.css --fix",
+    "theme-check": "shopify theme check",
+    "lighthouse": "lighthouse https://domsdesigndev.myshopify.com --budget-path=./budget.json --output=html --output-path=./lighthouse-report.html",
+    "deploy:staging": "shopify theme push --environment=staging",
+    "deploy:production": "shopify theme push --environment=production",
+    "pull": "shopify theme pull --environment=development"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vicegrip/vicegrip-mma-theme.git"
+  },
+  "keywords": [
+    "shopify",
+    "theme",
+    "mma",
+    "ecommerce",
+    "vicegrip",
+    "dawn",
+    "performance"
+  ],
+  "author": "VICEGRIP Development Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@shopify/cli": "^3.51.0",
+    "@shopify/theme": "^3.51.0",
+    "@shopify/theme-check": "^2.0.0",
+    "eslint": "^8.55.0",
+    "lighthouse": "^11.4.0",
+    "sass": "^1.69.5",
+    "stylelint": "^15.11.0",
+    "stylelint-config-standard": "^34.0.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions", 
+    "last 2 Safari versions",
+    "last 2 Edge versions",
+    "last 2 iOS versions",
+    "last 2 Android versions"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

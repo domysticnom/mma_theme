@@ -1,0 +1,371 @@
+{% comment %}
+  VICEGRIP MMA Newsletter Section
+  Displays newsletter signup with aggressive MMA branding
+{% endcomment %}
+
+{%- liquid
+  assign section_title = section.settings.section_title | default: 'JOIN THE FIGHT CLUB'
+  assign section_subtitle = section.settings.section_subtitle | default: 'Get exclusive access to new drops, fighter tips, and 15% off your first order'
+  assign button_text = section.settings.button_text | default: 'SUBSCRIBE'
+  assign placeholder_text = section.settings.placeholder_text | default: 'Enter your email'
+  assign success_message = section.settings.success_message | default: 'Welcome to the fight club!'
+
+  assign background_image = section.settings.background_image
+  assign overlay_opacity = section.settings.overlay_opacity | default: 0.7
+-%}
+
+<section class="vg-newsletter" data-section-id="{{ section.id }}" data-section-type="vg-newsletter">
+  <div class="vg-newsletter__container">
+    {%- if background_image -%}
+      <div class="vg-newsletter__background">
+        <img 
+          src="{{ background_image | image_url: width: 1920 }}"
+          alt="Newsletter background"
+          class="vg-newsletter__background-image"
+          loading="lazy"
+          width="1920"
+          height="600"
+        >
+        <div class="vg-newsletter__overlay" style="opacity: {{ overlay_opacity }};"></div>
+      </div>
+    {%- endif -%}
+    
+    <div class="vg-newsletter__content">
+      <div class="vg-newsletter__content-inner">
+        {%- if section_title != blank -%}
+          <h2 class="vg-newsletter__title">{{ section_title }}</h2>
+        {%- endif -%}
+        
+        {%- if section_subtitle != blank -%}
+          <p class="vg-newsletter__subtitle">{{ section_subtitle }}</p>
+        {%- endif -%}
+        
+        {% form 'customer', class: 'vg-newsletter__form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="vg-newsletter__form-group">
+            <input 
+              type="email" 
+              name="contact[email]" 
+              class="vg-newsletter__input" 
+              placeholder="{{ placeholder_text }}"
+              required
+              aria-label="Email address"
+            >
+            <button type="submit" class="vg-newsletter__submit">
+              <span class="vg-newsletter__submit-text">{{ button_text }}</span>
+              <svg class="vg-newsletter__submit-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2L10 18M10 18L18 10M10 18L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          
+          {%- if form.posted_successfully? -%}
+            <div class="vg-newsletter__message vg-newsletter__message--success">
+              <span class="vg-newsletter__message-text">{{ success_message }}</span>
+            </div>
+          {%- endif -%}
+          
+          {%- if form.errors -%}
+            <div class="vg-newsletter__message vg-newsletter__message--error">
+              <span class="vg-newsletter__message-text">{{ form.errors | first }}</span>
+            </div>
+          {%- endif -%}
+        {% endform %}
+        
+        <div class="vg-newsletter__benefits">
+          <div class="vg-newsletter__benefit">
+            <div class="vg-newsletter__benefit-icon">🔥</div>
+            <span class="vg-newsletter__benefit-text">EXCLUSIVE DROPS</span>
+          </div>
+          <div class="vg-newsletter__benefit">
+            <div class="vg-newsletter__benefit-icon">🥊</div>
+            <span class="vg-newsletter__benefit-text">FIGHTER TIPS</span>
+          </div>
+          <div class="vg-newsletter__benefit">
+            <div class="vg-newsletter__benefit-icon">💪</div>
+            <span class="vg-newsletter__benefit-text">15% OFF FIRST ORDER</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vg-newsletter {
+    position: relative;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, #8B0000 0%, #0A0A0A 100%);
+    overflow: hidden;
+    text-align: center;
+  }
+  
+  .vg-newsletter__container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .vg-newsletter__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  
+  .vg-newsletter__background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .vg-newsletter__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--vg-black);
+    opacity: 0.7;
+  }
+  
+  .vg-newsletter__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  
+  .vg-newsletter__content-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .vg-newsletter__title {
+    color: var(--vg-white);
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  
+  .vg-newsletter__subtitle {
+    color: var(--vg-steel);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  
+  .vg-newsletter__form {
+    margin-bottom: 40px;
+  }
+  
+  .vg-newsletter__form-group {
+    display: flex;
+    gap: 0;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .vg-newsletter__input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--vg-white);
+    padding: 18px 20px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s;
+  }
+  
+  .vg-newsletter__input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .vg-newsletter__input:focus {
+    outline: none;
+    border-color: var(--vg-blood);
+    box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.2);
+  }
+  
+  .vg-newsletter__submit {
+    background: var(--vg-white);
+    border: none;
+    color: var(--vg-black);
+    padding: 18px 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  
+  .vg-newsletter__submit:hover {
+    background: var(--vg-steel);
+    transform: translateY(-2px);
+  }
+  
+  .vg-newsletter__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .vg-newsletter__submit-icon {
+    transition: transform 0.3s;
+  }
+  
+  .vg-newsletter__submit:hover:not(:disabled) .vg-newsletter__submit-icon {
+    transform: translateX(4px);
+  }
+  
+  .vg-newsletter__message {
+    margin-top: 20px;
+    padding: 15px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .vg-newsletter__message--success {
+    background: rgba(0, 128, 0, 0.2);
+    border: 1px solid #008000;
+    color: #00ff00;
+  }
+  
+  .vg-newsletter__message--error {
+    background: rgba(139, 0, 0, 0.2);
+    border: 1px solid var(--vg-blood);
+    color: var(--vg-blood);
+  }
+  
+  .vg-newsletter__benefits {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  
+  .vg-newsletter__benefit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .vg-newsletter__benefit-icon {
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vg-black);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+  }
+  
+  .vg-newsletter__benefit:hover .vg-newsletter__benefit-icon {
+    border-color: var(--vg-blood);
+    transform: scale(1.1);
+  }
+  
+  .vg-newsletter__benefit-text {
+    color: var(--vg-steel);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .vg-newsletter {
+      padding: 60px 20px;
+    }
+    
+    .vg-newsletter__form-group {
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .vg-newsletter__submit {
+      justify-content: center;
+    }
+    
+    .vg-newsletter__benefits {
+      gap: 30px;
+    }
+    
+    .vg-newsletter__benefit {
+      min-width: 120px;
+    }
+  }
+</style>
+
+
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "vg-newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "JOIN THE FIGHT CLUB"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section subtitle",
+      "default": "Get exclusive access to new drops, fighter tips, and 15% off your first order"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Email placeholder text",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Welcome to the fight club!"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.7
+    }
+  ]
+}
+{% endschema %}

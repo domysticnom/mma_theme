@@ -1,0 +1,681 @@
+{% comment %}
+  VICEGRIP MMA Filter Sidebar Section
+  Displays collection filters including categories, price range, brands, sizes, colors, and availability
+{% endcomment %}
+
+{%- liquid
+  assign sidebar_width = section.settings.sidebar_width | default: 280
+  assign show_categories = section.settings.show_categories
+  assign show_price_range = section.settings.show_price_range
+  assign show_brands = section.settings.show_brands
+  assign show_sizes = section.settings.show_sizes
+  assign show_colors = section.settings.show_colors
+  assign show_availability = section.settings.show_availability
+  assign show_sale_items = section.settings.show_sale_items
+  assign show_new_arrivals = section.settings.show_new_arrivals
+  assign sticky_sidebar = section.settings.sticky_sidebar
+  assign mobile_drawer = section.settings.mobile_drawer
+-%}
+
+<section class="vg-filter-sidebar" data-section-id="{{ section.id }}" data-section-type="vg-filter-sidebar">
+  <div class="vg-filter-sidebar__container" style="width: {{ sidebar_width }}px;">
+    <div class="vg-filter-sidebar__header">
+      <h3 class="vg-filter-sidebar__title">FILTERS</h3>
+      <button class="vg-filter-sidebar__clear-all" data-clear-filters>
+        <span class="vg-filter-sidebar__clear-text">CLEAR ALL</span>
+      </button>
+    </div>
+    
+    <div class="vg-filter-sidebar__content">
+      {%- if show_categories and collection.all_tags.size > 0 -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="categories">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">CATEGORIES</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              {%- for tag in collection.all_tags -%}
+                {%- if tag contains 'category:' -%}
+                  {%- assign category_name = tag | remove: 'category:' -%}
+                  <label class="vg-filter-sidebar__checkbox">
+                    <input type="checkbox" name="category" value="{{ tag }}" data-filter-checkbox>
+                    <span class="vg-filter-sidebar__checkbox-text">{{ category_name | upcase }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_price_range -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="price">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">PRICE RANGE</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__price-range">
+              <div class="vg-filter-sidebar__price-inputs">
+                <div class="vg-filter-sidebar__price-input">
+                  <label class="vg-filter-sidebar__price-label">MIN</label>
+                  <input type="number" class="vg-filter-sidebar__price-field" data-price-min placeholder="0" min="0">
+                </div>
+                <div class="vg-filter-sidebar__price-input">
+                  <label class="vg-filter-sidebar__price-label">MAX</label>
+                  <input type="number" class="vg-filter-sidebar__price-field" data-price-max placeholder="1000" min="0">
+                </div>
+              </div>
+              <div class="vg-filter-sidebar__price-slider">
+                <div class="vg-filter-sidebar__price-track" data-price-track>
+                  <div class="vg-filter-sidebar__price-fill" data-price-fill></div>
+                  <input type="range" class="vg-filter-sidebar__price-range-min" data-price-range-min min="0" max="1000" value="0">
+                  <input type="range" class="vg-filter-sidebar__price-range-max" data-price-range-max min="0" max="1000" value="1000">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_brands and collection.all_tags.size > 0 -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="brands">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">BRANDS</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              {%- for tag in collection.all_tags -%}
+                {%- if tag contains 'brand:' -%}
+                  {%- assign brand_name = tag | remove: 'brand:' -%}
+                  <label class="vg-filter-sidebar__checkbox">
+                    <input type="checkbox" name="brand" value="{{ tag }}" data-filter-checkbox>
+                    <span class="vg-filter-sidebar__checkbox-text">{{ brand_name | upcase }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_sizes and collection.all_tags.size > 0 -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="sizes">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">SIZES</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              {%- for tag in collection.all_tags -%}
+                {%- if tag contains 'size:' -%}
+                  {%- assign size_name = tag | remove: 'size:' -%}
+                  <label class="vg-filter-sidebar__checkbox">
+                    <input type="checkbox" name="size" value="{{ tag }}" data-filter-checkbox>
+                    <span class="vg-filter-sidebar__checkbox-text">{{ size_name | upcase }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_colors and collection.all_tags.size > 0 -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="colors">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">COLORS</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              {%- for tag in collection.all_tags -%}
+                {%- if tag contains 'color:' -%}
+                  {%- assign color_name = tag | remove: 'color:' -%}
+                  <label class="vg-filter-sidebar__checkbox">
+                    <input type="checkbox" name="color" value="{{ tag }}" data-filter-checkbox>
+                    <span class="vg-filter-sidebar__checkbox-text">{{ color_name | upcase }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_availability -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="availability">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">AVAILABILITY</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              <label class="vg-filter-sidebar__checkbox">
+                <input type="checkbox" name="availability" value="in_stock" data-filter-checkbox>
+                <span class="vg-filter-sidebar__checkbox-text">IN STOCK</span>
+              </label>
+              <label class="vg-filter-sidebar__checkbox">
+                <input type="checkbox" name="availability" value="out_of_stock" data-filter-checkbox>
+                <span class="vg-filter-sidebar__checkbox-text">OUT OF STOCK</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_sale_items -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="sale">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">SALE ITEMS</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              <label class="vg-filter-sidebar__checkbox">
+                <input type="checkbox" name="sale" value="on_sale" data-filter-checkbox>
+                <span class="vg-filter-sidebar__checkbox-text">ON SALE</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_new_arrivals -%}
+        <div class="vg-filter-sidebar__group" data-filter-group="new">
+          <button class="vg-filter-sidebar__group-header" data-filter-toggle>
+            <span class="vg-filter-sidebar__group-title">NEW ARRIVALS</span>
+            <svg class="vg-filter-sidebar__group-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="vg-filter-sidebar__group-content">
+            <div class="vg-filter-sidebar__checkboxes">
+              <label class="vg-filter-sidebar__checkbox">
+                <input type="checkbox" name="new" value="new_arrival" data-filter-checkbox>
+                <span class="vg-filter-sidebar__checkbox-text">NEW ARRIVALS</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="vg-filter-sidebar__footer">
+      <button class="vg-filter-sidebar__apply-btn" data-apply-filters>
+        <span class="vg-filter-sidebar__apply-text">APPLY FILTERS</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vg-filter-sidebar {
+    position: relative;
+    z-index: 50;
+  }
+  
+  .vg-filter-sidebar__container {
+    background: var(--vg-color-charcoal);
+    border-right: 2px solid var(--vg-color-true-black);
+    height: 100vh;
+    overflow-y: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .vg-filter-sidebar__header {
+    padding: var(--vg-spacing-lg);
+    border-bottom: 2px solid var(--vg-color-true-black);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--vg-color-true-black);
+  }
+  
+  .vg-filter-sidebar__title {
+    color: var(--vg-color-pure-white);
+    font-size: var(--vg-font-size-lg);
+    font-weight: var(--vg-font-weight-black);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    margin: 0;
+  }
+  
+  .vg-filter-sidebar__clear-all {
+    background: transparent;
+    border: 2px solid var(--vg-color-steel-gray);
+    color: var(--vg-color-steel-gray);
+    padding: var(--vg-spacing-xs) var(--vg-spacing-sm);
+    font-size: var(--vg-font-size-xs);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+  }
+  
+  .vg-filter-sidebar__clear-all:hover {
+    border-color: var(--vg-color-blood);
+    color: var(--vg-color-blood);
+  }
+  
+  .vg-filter-sidebar__content {
+    flex: 1;
+    padding: var(--vg-spacing-md);
+    overflow-y: auto;
+  }
+  
+  .vg-filter-sidebar__group {
+    margin-bottom: var(--vg-spacing-md);
+    border: 2px solid var(--vg-color-true-black);
+    background: var(--vg-color-true-black);
+  }
+  
+  .vg-filter-sidebar__group-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-md);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .vg-filter-sidebar__group-header:hover {
+    background: var(--vg-color-charcoal);
+  }
+  
+  .vg-filter-sidebar__group-icon {
+    transition: transform var(--vg-transition-fast);
+  }
+  
+  .vg-filter-sidebar__group--expanded .vg-filter-sidebar__group-icon {
+    transform: rotate(180deg);
+  }
+  
+  .vg-filter-sidebar__group-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--vg-transition-fast);
+    background: var(--vg-color-charcoal);
+  }
+  
+  .vg-filter-sidebar__group--expanded .vg-filter-sidebar__group-content {
+    max-height: 500px;
+  }
+  
+  .vg-filter-sidebar__checkboxes {
+    padding: var(--vg-spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vg-spacing-sm);
+  }
+  
+  .vg-filter-sidebar__checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--vg-spacing-sm);
+    cursor: pointer;
+    padding: var(--vg-spacing-xs) 0;
+  }
+  
+  .vg-filter-sidebar__checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--vg-color-blood);
+    cursor: pointer;
+  }
+  
+  .vg-filter-sidebar__checkbox-text {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+  }
+  
+  .vg-filter-sidebar__price-range {
+    padding: var(--vg-spacing-md);
+  }
+  
+  .vg-filter-sidebar__price-inputs {
+    display: flex;
+    gap: var(--vg-spacing-sm);
+    margin-bottom: var(--vg-spacing-md);
+  }
+  
+  .vg-filter-sidebar__price-input {
+    flex: 1;
+  }
+  
+  .vg-filter-sidebar__price-label {
+    display: block;
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-xs);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    margin-bottom: var(--vg-spacing-xs);
+  }
+  
+  .vg-filter-sidebar__price-field {
+    width: 100%;
+    background: var(--vg-color-true-black);
+    border: 2px solid var(--vg-color-steel-gray);
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-xs);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-medium);
+    text-align: center;
+  }
+  
+  .vg-filter-sidebar__price-field:focus {
+    outline: none;
+    border-color: var(--vg-color-blood);
+  }
+  
+  .vg-filter-sidebar__price-slider {
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .vg-filter-sidebar__price-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: var(--vg-color-steel-gray);
+  }
+  
+  .vg-filter-sidebar__price-fill {
+    position: absolute;
+    height: 100%;
+    background: var(--vg-color-blood);
+    left: 0;
+    right: 0;
+  }
+  
+  .vg-filter-sidebar__price-range-min,
+  .vg-filter-sidebar__price-range-max {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--vg-color-blood);
+    border: 2px solid var(--vg-color-pure-white);
+    border-radius: 50%;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  
+  .vg-filter-sidebar__price-range-min {
+    left: 0;
+  }
+  
+  .vg-filter-sidebar__price-range-max {
+    right: 0;
+  }
+  
+  .vg-filter-sidebar__footer {
+    padding: var(--vg-spacing-lg);
+    border-top: 2px solid var(--vg-color-true-black);
+    background: var(--vg-color-true-black);
+  }
+  
+  .vg-filter-sidebar__apply-btn {
+    width: 100%;
+    background: var(--vg-color-blood);
+    border: 2px solid var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-md);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+  }
+  
+  .vg-filter-sidebar__apply-btn:hover {
+    background: transparent;
+    color: var(--vg-color-blood);
+  }
+  
+  /* Sticky Sidebar */
+  {% if sticky_sidebar %}
+  .vg-filter-sidebar__container {
+    position: sticky;
+    top: 20px;
+  }
+  {% endif %}
+  
+  @media (max-width: 1024px) {
+    .vg-filter-sidebar__container {
+      position: fixed;
+      left: -100%;
+      transition: left var(--vg-transition-fast);
+      z-index: 2000;
+      {% if mobile_drawer %}
+      width: 100% !important;
+      max-width: 320px;
+      {% endif %}
+    }
+    
+    .vg-filter-sidebar__container--open {
+      left: 0;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterSidebar = document.querySelector('[data-section-type="vg-filter-sidebar"]');
+    if (!filterSidebar) return;
+    
+    // Filter group toggle functionality
+    const filterGroups = filterSidebar.querySelectorAll('[data-filter-group]');
+    filterGroups.forEach(group => {
+      const header = group.querySelector('[data-filter-toggle]');
+      const content = group.querySelector('.vg-filter-sidebar__group-content');
+      
+      if (header && content) {
+        header.addEventListener('click', function() {
+          group.classList.toggle('vg-filter-sidebar__group--expanded');
+        });
+      }
+    });
+    
+    // Price range slider functionality
+    const priceMin = filterSidebar.querySelector('[data-price-range-min]');
+    const priceMax = filterSidebar.querySelector('[data-price-range-max]');
+    const priceFill = filterSidebar.querySelector('[data-price-fill]');
+    const priceMinField = filterSidebar.querySelector('[data-price-min]');
+    const priceMaxField = filterSidebar.querySelector('[data-price-max]');
+    
+    if (priceMin && priceMax && priceFill && priceMinField && priceMaxField) {
+      const updatePriceFill = () => {
+        const minVal = parseInt(priceMin.value);
+        const maxVal = parseInt(priceMax.value);
+        const minPercent = (minVal / 1000) * 100;
+        const maxPercent = (maxVal / 1000) * 100;
+        
+        priceFill.style.left = minPercent + '%';
+        priceFill.style.right = (100 - maxPercent) + '%';
+        
+        priceMinField.value = minVal;
+        priceMaxField.value = maxVal;
+      };
+      
+      priceMin.addEventListener('input', updatePriceFill);
+      priceMax.addEventListener('input', updatePriceFill);
+      
+      // Initialize
+      updatePriceFill();
+    }
+    
+    // Clear all filters
+    const clearAllBtn = filterSidebar.querySelector('[data-clear-filters]');
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', function() {
+        const checkboxes = filterSidebar.querySelectorAll('[data-filter-checkbox]');
+        checkboxes.forEach(checkbox => {
+          checkbox.checked = false;
+        });
+        
+        if (priceMinField && priceMaxField) {
+          priceMinField.value = '';
+          priceMaxField.value = '';
+        }
+        
+        if (priceMin && priceMax) {
+          priceMin.value = 0;
+          priceMax.value = 1000;
+          updatePriceFill();
+        }
+      });
+    }
+    
+    // Apply filters
+    const applyBtn = filterSidebar.querySelector('[data-apply-filters]');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', function() {
+        // Collect all active filters
+        const activeFilters = {};
+        const checkboxes = filterSidebar.querySelectorAll('[data-filter-checkbox]:checked');
+        
+        checkboxes.forEach(checkbox => {
+          const name = checkbox.name;
+          const value = checkbox.value;
+          
+          if (!activeFilters[name]) {
+            activeFilters[name] = [];
+          }
+          activeFilters[name].push(value);
+        });
+        
+        // Add price range if set
+        if (priceMinField && priceMaxField && priceMinField.value && priceMaxField.value) {
+          activeFilters.price_min = priceMinField.value;
+          activeFilters.price_max = priceMaxField.value;
+        }
+        
+        // Emit custom event for collection grid to handle
+        document.dispatchEvent(new CustomEvent('vg-filters-applied', { 
+          detail: { filters: activeFilters } 
+        }));
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Filter Sidebar",
+  "tag": "section",
+  "class": "vg-filter-sidebar",
+  "settings": [
+    {
+      "type": "range",
+      "id": "sidebar_width",
+      "label": "Sidebar width",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "default": 280,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_categories",
+      "label": "Show categories",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price_range",
+      "label": "Show price range",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brands",
+      "label": "Show brands",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "label": "Show sizes",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_colors",
+      "label": "Show colors",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_availability",
+      "label": "Show availability",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_items",
+      "label": "Show sale items",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_arrivals",
+      "label": "Show new arrivals",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_sidebar",
+      "label": "Sticky sidebar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_drawer",
+      "label": "Mobile drawer",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

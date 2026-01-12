@@ -1,0 +1,408 @@
+{% comment %}
+  VICEGRIP MMA Filter Bar Section
+  Displays view toggle, sort options, product count, and quick filters
+{% endcomment %}
+
+{%- liquid
+  assign show_view_toggle = section.settings.show_view_toggle
+  assign show_sort_by = section.settings.show_sort_by
+  assign show_product_count = section.settings.show_product_count
+  assign show_new = section.settings.show_new_filter
+  assign show_sale = section.settings.show_sale_filter  
+  assign show_bestseller = section.settings.show_bestseller_filter
+  assign show_in_stock = section.settings.show_in_stock_filter
+  assign show_quick_filters = false
+  if show_new or show_sale or show_bestseller or show_in_stock
+    assign show_quick_filters = true
+  endif
+-%}
+
+<section class="vg-filter-bar" data-section-id="{{ section.id }}" data-section-type="vg-filter-bar">
+  <div class="vg-filter-bar__container">
+    <div class="vg-filter-bar__left">
+      {%- if show_product_count -%}
+        <div class="vg-filter-bar__product-count">
+          <span class="vg-filter-bar__count-text">
+            {{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="vg-filter-bar__center">
+      {%- if section.settings.show_new_filter or section.settings.show_sale_filter or section.settings.show_bestseller_filter or section.settings.show_in_stock_filter -%}
+        <div class="vg-filter-bar__quick-filters">
+          {%- if section.settings.show_new_filter -%}
+            <button class="vg-filter-bar__quick-filter vg-filter-bar__quick-filter--new" data-filter="new">
+              <span class="vg-filter-bar__filter-icon">🆕</span>
+              NEW
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.show_sale_filter -%}
+            <button class="vg-filter-bar__quick-filter vg-filter-bar__quick-filter--sale" data-filter="sale">
+              <span class="vg-filter-bar__filter-icon">🔥</span>
+              SALE
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.show_bestseller_filter -%}
+            <button class="vg-filter-bar__quick-filter vg-filter-bar__quick-filter--bestseller" data-filter="bestseller">
+              <span class="vg-filter-bar__filter-icon">⭐</span>
+              BESTSELLER
+            </button>
+          {%- endif -%}
+          
+          {%- if section.settings.show_in_stock_filter -%}
+            <button class="vg-filter-bar__quick-filter vg-filter-bar__quick-filter--in-stock" data-filter="in_stock">
+              <span class="vg-filter-bar__filter-icon">✅</span>
+              IN STOCK
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="vg-filter-bar__right">
+      {%- if show_sort_by -%}
+        <div class="vg-filter-bar__sort">
+          <label for="vg-sort-by" class="vg-filter-bar__sort-label">SORT BY:</label>
+          <select id="vg-sort-by" class="vg-filter-bar__sort-select" data-sort-select>
+            <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>FEATURED</option>
+            <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>PRICE: LOW TO HIGH</option>
+            <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>PRICE: HIGH TO LOW</option>
+            <option value="title-ascending" {% if collection.sort_by == 'title-ascending' %}selected{% endif %}>A-Z</option>
+            <option value="title-descending" {% if collection.sort_by == 'title-descending' %}selected{% endif %}>Z-A</option>
+            <option value="created-ascending" {% if collection.sort_by == 'created-ascending' %}selected{% endif %}>OLDEST FIRST</option>
+            <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>NEWEST FIRST</option>
+            <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>BEST SELLING</option>
+          </select>
+        </div>
+      {%- endif -%}
+      
+      {%- if show_view_toggle -%}
+        <div class="vg-filter-bar__view-toggle">
+          <button class="vg-filter-bar__view-btn vg-filter-bar__view-btn--grid vg-filter-bar__view-btn--active" data-view="grid" aria-label="Grid view">
+            <svg class="vg-filter-bar__view-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="6" height="6" stroke="currentColor" stroke-width="2"/>
+              <rect x="12" y="2" width="6" height="6" stroke="currentColor" stroke-width="2"/>
+              <rect x="2" y="12" width="6" height="6" stroke="currentColor" stroke-width="2"/>
+              <rect x="12" y="12" width="6" height="6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="vg-filter-bar__view-btn vg-filter-bar__view-btn--list" data-view="list" aria-label="List view">
+            <svg class="vg-filter-bar__view-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="16" height="4" stroke="currentColor" stroke-width="2"/>
+              <rect x="2" y="8" width="16" height="4" stroke="currentColor" stroke-width="2"/>
+              <rect x="2" y="14" width="16" height="4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vg-filter-bar {
+    background: var(--vg-color-charcoal);
+    border-bottom: 2px solid var(--vg-color-true-black);
+    padding: var(--vg-spacing-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  
+  .vg-filter-bar__container {
+    max-width: var(--vg-container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--vg-spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vg-spacing-md);
+  }
+  
+  .vg-filter-bar__left,
+  .vg-filter-bar__center,
+  .vg-filter-bar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--vg-spacing-md);
+  }
+  
+  .vg-filter-bar__product-count {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+  }
+  
+  .vg-filter-bar__quick-filters {
+    display: flex;
+    gap: var(--vg-spacing-sm);
+    flex-wrap: wrap;
+  }
+  
+  .vg-filter-bar__quick-filter {
+    background: transparent;
+    border: 2px solid var(--vg-color-steel-gray);
+    color: var(--vg-color-steel-gray);
+    padding: var(--vg-spacing-xs) var(--vg-spacing-sm);
+    font-size: var(--vg-font-size-xs);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--vg-spacing-xs);
+  }
+  
+  .vg-filter-bar__quick-filter:hover {
+    border-color: var(--vg-color-blood);
+    color: var(--vg-color-blood);
+    transform: translateY(-2px);
+  }
+  
+  .vg-filter-bar__quick-filter--active {
+    background: var(--vg-color-blood);
+    border-color: var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+  }
+  
+  .vg-filter-bar__filter-icon {
+    font-size: 12px;
+  }
+  
+  .vg-filter-bar__sort {
+    display: flex;
+    align-items: center;
+    gap: var(--vg-spacing-sm);
+  }
+  
+  .vg-filter-bar__sort-label {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-xs);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    white-space: nowrap;
+  }
+  
+  .vg-filter-bar__sort-select {
+    background: var(--vg-color-true-black);
+    border: 2px solid var(--vg-color-steel-gray);
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-xs) var(--vg-spacing-sm);
+    font-size: var(--vg-font-size-xs);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+    min-width: 180px;
+  }
+  
+  .vg-filter-bar__sort-select:hover {
+    border-color: var(--vg-color-blood);
+  }
+  
+  .vg-filter-bar__sort-select:focus {
+    outline: none;
+    border-color: var(--vg-color-blood);
+    box-shadow: 0 0 0 2px var(--vg-color-blood);
+  }
+  
+  .vg-filter-bar__view-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--vg-color-true-black);
+    border: 2px solid var(--vg-color-steel-gray);
+    padding: 2px;
+  }
+  
+  .vg-filter-bar__view-btn {
+    background: transparent;
+    border: none;
+    color: var(--vg-color-steel-gray);
+    padding: var(--vg-spacing-xs);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  
+  .vg-filter-bar__view-btn:hover {
+    color: var(--vg-color-pure-white);
+    background: var(--vg-color-charcoal);
+  }
+  
+  .vg-filter-bar__view-btn--active {
+    background: var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+  }
+  
+  .vg-filter-bar__view-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  @media (max-width: 1024px) {
+    .vg-filter-bar__container {
+      flex-direction: column;
+      gap: var(--vg-spacing-sm);
+      align-items: stretch;
+    }
+    
+    .vg-filter-bar__left,
+    .vg-filter-bar__center,
+    .vg-filter-bar__right {
+      justify-content: center;
+    }
+    
+    .vg-filter-bar__quick-filters {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .vg-filter-bar__container {
+      padding: 0 var(--vg-spacing-md);
+    }
+    
+    .vg-filter-bar__quick-filters {
+      gap: var(--vg-spacing-xs);
+    }
+    
+    .vg-filter-bar__quick-filter {
+      font-size: 10px;
+      padding: var(--vg-spacing-xs);
+    }
+    
+    .vg-filter-bar__sort-select {
+      min-width: 140px;
+      font-size: 10px;
+    }
+    
+    .vg-filter-bar__view-btn {
+      min-width: 36px;
+      min-height: 36px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterBar = document.querySelector('[data-section-type="vg-filter-bar"]');
+    if (!filterBar) return;
+    
+    // View toggle functionality
+    const viewBtns = filterBar.querySelectorAll('.vg-filter-bar__view-btn');
+    viewBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const view = this.dataset.view;
+        
+        // Update active state
+        viewBtns.forEach(b => b.classList.remove('vg-filter-bar__view-btn--active'));
+        this.classList.add('vg-filter-bar__view-btn--active');
+        
+        // Emit custom event for collection grid to handle
+        document.dispatchEvent(new CustomEvent('vg-view-changed', { detail: { view } }));
+      });
+    });
+    
+    // Sort functionality
+    const sortSelect = filterBar.querySelector('[data-sort-select]');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function() {
+        const url = new URL(window.location);
+        url.searchParams.set('sort_by', this.value);
+        window.location.href = url.toString();
+      });
+    }
+    
+    // Quick filter functionality
+    const quickFilters = filterBar.querySelectorAll('.vg-filter-bar__quick-filter');
+    quickFilters.forEach(filter => {
+      filter.addEventListener('click', function() {
+        const filterType = this.dataset.filter;
+        
+        // Toggle active state
+        this.classList.toggle('vg-filter-bar__quick-filter--active');
+        
+        // Emit custom event for collection grid to handle
+        document.dispatchEvent(new CustomEvent('vg-quick-filter-changed', { 
+          detail: { 
+            filter: filterType, 
+            active: this.classList.contains('vg-filter-bar__quick-filter--active') 
+          } 
+        }));
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Filter Bar",
+  "tag": "section",
+  "class": "vg-filter-bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_view_toggle",
+      "label": "Show view toggle",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort_by",
+      "label": "Show sort options",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_filters",
+      "label": "Show quick filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_filter",
+      "label": "Show New filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_filter",
+      "label": "Show Sale filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bestseller_filter",
+      "label": "Show Bestseller filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_in_stock_filter",
+      "label": "Show In Stock filter",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

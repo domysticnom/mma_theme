@@ -1,0 +1,592 @@
+{% comment %}
+  VICEGRIP MMA Collection Grid Section
+  Displays products in a responsive grid with view toggle and filter support
+{% endcomment %}
+
+{%- liquid
+  assign products_per_page = section.settings.products_per_page | default: 24
+  assign columns_desktop = section.settings.columns_desktop | default: 4
+  assign columns_tablet = section.settings.columns_tablet | default: 2
+  assign columns_mobile = section.settings.columns_mobile | default: 1
+  assign show_quick_add = section.settings.show_quick_add
+  assign show_quick_view = section.settings.show_quick_view
+  assign show_wishlist = section.settings.show_wishlist
+  assign show_badges = section.settings.show_badges
+  assign show_ratings = section.settings.show_ratings
+  assign show_variant_swatches = section.settings.show_variant_swatches
+  assign enable_lazy_loading = section.settings.enable_lazy_loading
+  assign show_load_more = section.settings.show_load_more
+  assign load_more_text = section.settings.load_more_text | default: 'LOAD MORE PRODUCTS'
+-%}
+
+<section class="vg-collection-grid" data-section-id="{{ section.id }}" data-section-type="vg-collection-grid">
+  <div class="vg-collection-grid__container">
+    <div class="vg-collection-grid__content">
+      {%- if collection.products.size > 0 -%}
+        <div class="vg-collection-grid__products vg-collection-grid__products--grid" data-view="grid">
+          {%- for product in collection.products limit: products_per_page -%}
+            <div class="vg-collection-grid__product-item">
+              {%- render 'vg-product-card-modern', 
+                product: product,
+                show_quick_add: show_quick_add,
+                show_quick_view: show_quick_view,
+                show_wishlist: show_wishlist,
+                show_badges: show_badges,
+                show_ratings: show_ratings,
+                show_variant_swatches: show_variant_swatches
+              -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        
+        <div class="vg-collection-grid__products vg-collection-grid__products--list" data-view="list" style="display: none;">
+          {%- for product in collection.products limit: products_per_page -%}
+            <div class="vg-collection-grid__product-item vg-collection-grid__product-item--list">
+              {%- render 'vg-product-card-modern', 
+                product: product,
+                show_quick_add: show_quick_add,
+                show_quick_view: show_quick_view,
+                show_wishlist: show_wishlist,
+                show_badges: show_badges,
+                show_ratings: show_ratings,
+                show_variant_swatches: show_variant_swatches,
+                list_view: true
+              -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        
+        {%- if show_load_more and collection.products.size > products_per_page -%}
+          <div class="vg-collection-grid__load-more">
+            <button class="vg-collection-grid__load-more-btn" data-load-more>
+              <span class="vg-collection-grid__load-more-text">{{ load_more_text }}</span>
+              <svg class="vg-collection-grid__load-more-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2L10 18M10 18L18 10M10 18L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="vg-collection-grid__empty">
+          <div class="vg-collection-grid__empty-content">
+            <h3 class="vg-collection-grid__empty-title">NO PRODUCTS FOUND</h3>
+            <p class="vg-collection-grid__empty-message">
+              Try adjusting your filters or browse our other collections.
+            </p>
+            <a href="{{ routes.collections_url }}" class="vg-collection-grid__empty-btn">
+              <span class="vg-collection-grid__empty-btn-text">BROWSE ALL COLLECTIONS</span>
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vg-collection-grid {
+    padding: var(--vg-spacing-xl) 0;
+    background: var(--vg-color-true-black);
+    min-height: 60vh;
+  }
+  
+  .vg-collection-grid__container {
+    max-width: var(--vg-container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--vg-spacing-lg);
+  }
+  
+  .vg-collection-grid__content {
+    margin-left: 280px; /* Account for filter sidebar */
+  }
+  
+  .vg-collection-grid__products {
+    display: grid;
+    gap: var(--vg-spacing-lg);
+    margin-bottom: var(--vg-spacing-xl);
+  }
+  
+  .vg-collection-grid__products--grid {
+    grid-template-columns: repeat({{ columns_desktop }}, 1fr);
+  }
+  
+  .vg-collection-grid__products--list {
+    grid-template-columns: 1fr;
+    gap: var(--vg-spacing-md);
+  }
+  
+  .vg-collection-grid__product-item {
+    background: var(--vg-color-charcoal);
+    border: 2px solid var(--vg-color-true-black);
+    transition: all var(--vg-transition-fast);
+    overflow: hidden;
+  }
+  
+  .vg-collection-grid__product-item:hover {
+    border-color: var(--vg-color-blood);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3);
+  }
+  
+  .vg-collection-grid__product-item--list {
+    display: flex;
+    align-items: center;
+    padding: var(--vg-spacing-lg);
+  }
+  
+  .vg-collection-grid__load-more {
+    text-align: center;
+    margin-top: var(--vg-spacing-xl);
+  }
+  
+  .vg-collection-grid__load-more-btn {
+    background: transparent;
+    border: 2px solid var(--vg-color-blood);
+    color: var(--vg-color-blood);
+    padding: var(--vg-spacing-md) var(--vg-spacing-xl);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    cursor: pointer;
+    transition: all var(--vg-transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vg-spacing-sm);
+  }
+  
+  .vg-collection-grid__load-more-btn:hover {
+    background: var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+    transform: translateY(-2px);
+  }
+  
+  .vg-collection-grid__load-more-icon {
+    transition: transform var(--vg-transition-fast);
+  }
+  
+  .vg-collection-grid__load-more-btn:hover .vg-collection-grid__load-more-icon {
+    transform: translateY(2px);
+  }
+  
+  .vg-collection-grid__empty {
+    text-align: center;
+    padding: var(--vg-spacing-xxl) 0;
+  }
+  
+  .vg-collection-grid__empty-content {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .vg-collection-grid__empty-title {
+    color: var(--vg-color-pure-white);
+    font-size: var(--vg-font-size-xxl);
+    font-weight: var(--vg-font-weight-black);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    margin-bottom: var(--vg-spacing-md);
+  }
+  
+  .vg-collection-grid__empty-message {
+    color: var(--vg-color-steel-gray);
+    font-size: var(--vg-font-size-lg);
+    line-height: 1.6;
+    margin-bottom: var(--vg-spacing-xl);
+  }
+  
+  .vg-collection-grid__empty-btn {
+    display: inline-block;
+    background: var(--vg-color-blood);
+  }
+  
+  /* Responsive Grid Columns */
+  @media (max-width: 1024px) {
+    .vg-collection-grid__products--grid {
+      grid-template-columns: repeat({{ columns_tablet }}, 1fr);
+    }
+    
+    .vg-collection-grid__content {
+      margin-left: 0; /* Remove sidebar margin on tablet */
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .vg-collection-grid__products--grid {
+      grid-template-columns: repeat({{ columns_mobile }}, 1fr);
+    }
+    
+    .vg-collection-grid__container {
+      padding: 0 var(--vg-spacing-md);
+    }
+  }
+    border: 2px solid var(--vg-color-blood);
+    color: var(--vg-color-pure-white);
+    padding: var(--vg-spacing-md) var(--vg-spacing-xl);
+    font-size: var(--vg-font-size-sm);
+    font-weight: var(--vg-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: var(--vg-letter-spacing-tight);
+    text-decoration: none;
+    transition: all var(--vg-transition-fast);
+  }
+  
+  .vg-collection-grid__empty-btn:hover {
+    background: transparent;
+    color: var(--vg-color-blood);
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive Grid */
+  @media (max-width: 1200px) {
+    .vg-collection-grid__products--grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    .vg-collection-grid__content {
+      margin-left: 0;
+    }
+    
+    .vg-collection-grid__products--grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .vg-collection-grid__container {
+      padding: 0 var(--vg-spacing-md);
+    }
+    
+    .vg-collection-grid__products--grid {
+      grid-template-columns: 1fr;
+      gap: var(--vg-spacing-md);
+    }
+    
+    .vg-collection-grid__product-item--list {
+      flex-direction: column;
+      text-align: center;
+      padding: var(--vg-spacing-md);
+    }
+    
+    .vg-collection-grid__load-more-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* Loading States */
+  .vg-collection-grid__products--loading {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  
+  .vg-collection-grid__products--loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 4px solid var(--vg-color-steel-gray);
+    border-top: 4px solid var(--vg-color-blood);
+    border-radius: 50%;
+    animation: vg-spin 1s linear infinite;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const collectionGrid = document.querySelector('[data-section-type="vg-collection-grid"]');
+    if (!collectionGrid) return;
+    
+    const productsGrid = collectionGrid.querySelector('.vg-collection-grid__products--grid');
+    const productsList = collectionGrid.querySelector('.vg-collection-grid__products--list');
+    const loadMoreBtn = collectionGrid.querySelector('[data-load-more]');
+    
+    // View toggle functionality
+    document.addEventListener('vg-view-changed', function(event) {
+      const view = event.detail.view;
+      
+      if (view === 'grid') {
+        if (productsGrid) productsGrid.style.display = 'grid';
+        if (productsList) productsList.style.display = 'none';
+      } else if (view === 'list') {
+        if (productsGrid) productsGrid.style.display = 'none';
+        if (productsList) productsList.style.display = 'grid';
+      }
+    });
+    
+    // Quick filter functionality
+    document.addEventListener('vg-quick-filter-changed', function(event) {
+      const filter = event.detail.filter;
+      const active = event.detail.active;
+      
+      // Apply quick filters to products
+      const productItems = collectionGrid.querySelectorAll('.vg-collection-grid__product-item');
+      
+      productItems.forEach(item => {
+        let shouldShow = true;
+        
+        if (filter === 'new' && active) {
+          const isNew = item.querySelector('[data-product-new]');
+          shouldShow = isNew !== null;
+        } else if (filter === 'sale' && active) {
+          const isSale = item.querySelector('[data-product-sale]');
+          shouldShow = isSale !== null;
+        } else if (filter === 'bestseller' && active) {
+          const isBestseller = item.querySelector('[data-product-bestseller]');
+          shouldShow = isBestseller !== null;
+        } else if (filter === 'in_stock' && active) {
+          const isOutOfStock = item.querySelector('[data-product-out-of-stock]');
+          shouldShow = isOutOfStock === null;
+        }
+        
+        if (shouldShow) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+    
+    // Filter sidebar integration
+    document.addEventListener('vg-filters-applied', function(event) {
+      const filters = event.detail.filters;
+      
+      // Apply filters to products
+      const productItems = collectionGrid.querySelectorAll('.vg-collection-grid__product-item');
+      
+      productItems.forEach(item => {
+        let shouldShow = true;
+        
+        // Apply category filters
+        if (filters.category && filters.category.length > 0) {
+          const productCategories = item.querySelectorAll('[data-product-category]');
+          const hasMatchingCategory = Array.from(productCategories).some(cat => 
+            filters.category.includes(cat.dataset.productCategory)
+          );
+          shouldShow = shouldShow && hasMatchingCategory;
+        }
+        
+        // Apply brand filters
+        if (filters.brand && filters.brand.length > 0) {
+          const productBrand = item.querySelector('[data-product-brand]');
+          shouldShow = shouldShow && productBrand && filters.brand.includes(productBrand.dataset.productBrand);
+        }
+        
+        // Apply size filters
+        if (filters.size && filters.size.length > 0) {
+          const productSizes = item.querySelectorAll('[data-product-size]');
+          const hasMatchingSize = Array.from(productSizes).some(size => 
+            filters.size.includes(size.dataset.productSize)
+          );
+          shouldShow = shouldShow && hasMatchingSize;
+        }
+        
+        // Apply color filters
+        if (filters.color && filters.color.length > 0) {
+          const productColors = item.querySelectorAll('[data-product-color]');
+          const hasMatchingColor = Array.from(productColors).some(color => 
+            filters.color.includes(color.dataset.productColor)
+          );
+          shouldShow = shouldShow && hasMatchingColor;
+        }
+        
+        // Apply availability filters
+        if (filters.availability && filters.availability.length > 0) {
+          const isOutOfStock = item.querySelector('[data-product-out-of-stock]');
+          if (filters.availability.includes('in_stock')) {
+            shouldShow = shouldShow && !isOutOfStock;
+          } else if (filters.availability.includes('out_of_stock')) {
+            shouldShow = shouldShow && isOutOfStock;
+          }
+        }
+        
+        // Apply sale filters
+        if (filters.sale && filters.sale.includes('on_sale')) {
+          const isSale = item.querySelector('[data-product-sale]');
+          shouldShow = shouldShow && isSale;
+        }
+        
+        // Apply new filters
+        if (filters.new && filters.new.includes('new_arrival')) {
+          const isNew = item.querySelector('[data-product-new]');
+          shouldShow = shouldShow && isNew;
+        }
+        
+        // Apply price filters
+        if (filters.price_min && filters.price_max) {
+          const productPrice = item.querySelector('[data-product-price]');
+          if (productPrice) {
+            const price = parseInt(productPrice.dataset.productPrice);
+            const minPrice = parseInt(filters.price_min);
+            const maxPrice = parseInt(filters.price_max);
+            shouldShow = shouldShow && (price >= minPrice && price <= maxPrice);
+          }
+        }
+        
+        // Show/hide product based on filters
+        if (shouldShow) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+    
+    // Load more functionality
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', function() {
+        const currentProducts = collectionGrid.querySelectorAll('.vg-collection-grid__product-item');
+        const currentCount = currentProducts.length;
+        const totalProducts = {{ collection.products.size }};
+        
+        if (currentCount < totalProducts) {
+          // Show loading state
+          this.disabled = true;
+          this.innerHTML = '<span class="vg-collection-grid__load-more-text">LOADING...</span>';
+          
+          // Simulate loading more products (in real implementation, this would be AJAX)
+          setTimeout(() => {
+            // Reset button
+            this.disabled = false;
+            this.innerHTML = `
+              <span class="vg-collection-grid__load-more-text">${this.dataset.loadMoreText || 'LOAD MORE PRODUCTS'}</span>
+              <svg class="vg-collection-grid__load-more-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2L10 18M10 18L18 10M10 18L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            `;
+            
+            // Hide load more button if all products are shown
+            if (currentCount + products_per_page >= totalProducts) {
+              this.style.display = 'none';
+            }
+          }, 1000);
+        }
+      });
+    }
+    
+    // Lazy loading for images
+    if ({{ enable_lazy_loading | json }}) {
+      const productImages = collectionGrid.querySelectorAll('img[data-src]');
+      
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('vg-lazy');
+            observer.unobserve(img);
+          }
+        });
+      });
+      
+      productImages.forEach(img => {
+        imageObserver.observe(img);
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "tag": "section",
+  "class": "vg-collection-grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add to cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_view",
+      "label": "Show quick view",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show product badges",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ratings",
+      "label": "Show ratings",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variant_swatches",
+      "label": "Show variant swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lazy_loading",
+      "label": "Enable lazy loading",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_load_more",
+      "label": "Show load more button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "load_more_text",
+      "label": "Load more button text",
+      "default": "LOAD MORE PRODUCTS"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,249 @@
+{
+  "general": {
+    "404": {
+      "title": "Page Not Found",
+      "subtext": "The page you requested does not exist.",
+      "link": "Continue shopping"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "collections": "Collections",
+      "products": "Products"
+    },
+    "search": {
+      "no_results": "No results found for",
+      "results_for": "Results for",
+      "title": "Search",
+      "placeholder": "Search for fight gear...",
+      "submit": "Search"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "ADD TO ARSENAL",
+      "add_to_cart_success": "Added to cart!",
+      "add_to_cart_error": "Failed to add to cart",
+      "sold_out": "SOLD OUT",
+      "unavailable": "UNAVAILABLE",
+      "on_sale": "ON SALE",
+      "new": "NEW",
+      "bestseller": "BESTSELLER",
+      "quick_view": "Quick View",
+      "view_details": "View Details",
+      "quantity": "Quantity",
+      "variant": "Variant",
+      "price": "Price",
+      "compare_at_price": "Compare at price",
+      "save": "Save",
+      "only_left": "Only {{ count }} left",
+      "out_of_stock": "Out of stock",
+      "back_in_stock": "Back in stock",
+      "back_in_stock_notify": "Notify when available"
+    },
+    "cart": {
+      "title": "Your Arsenal",
+      "empty": "Your arsenal is empty",
+      "empty_message": "Ready to gear up? Start building your collection.",
+      "start_shopping": "START SHOPPING",
+      "subtotal": "SUBTOTAL",
+      "shipping": "Shipping calculated at checkout",
+      "taxes": "Taxes calculated at checkout",
+      "total": "TOTAL",
+      "checkout": "PROCEED TO CHECKOUT",
+      "view_cart": "View Full Cart",
+      "continue_shopping": "Continue Shopping",
+      "remove": "Remove",
+      "update": "Update",
+      "item": "item",
+      "items": "items"
+    },
+    "collection": {
+      "title": "Collection",
+      "all_products": "All Products",
+      "products_count": "{{ count }} products",
+      "sort_by": "Sort by",
+      "filter_by": "Filter by",
+      "view_grid": "Grid View",
+      "view_list": "List View",
+      "clear_filters": "Clear Filters",
+      "no_products": "No products found",
+      "load_more": "Load More",
+      "showing": "Showing {{ from }}-{{ to }} of {{ total }} products"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "login": "Login",
+      "logout": "Logout",
+      "register": "Register",
+      "forgot_password": "Forgot Password?",
+      "reset_password": "Reset Password",
+      "my_account": "My Account",
+      "orders": "Orders",
+      "addresses": "Addresses",
+      "account_details": "Account Details"
+    },
+    "orders": {
+      "title": "Order History",
+      "order": "Order",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total",
+      "fulfilled": "Fulfilled",
+      "unfulfilled": "Unfulfilled",
+      "cancelled": "Cancelled",
+      "view_order": "View Order"
+    }
+  },
+  "navigation": {
+    "menu": {
+      "shop": "SHOP",
+      "collections": "COLLECTIONS",
+      "about": "ABOUT",
+      "contact": "CONTACT",
+      "blog": "BLOG",
+      "search": "Search",
+      "cart": "Cart",
+      "account": "Account",
+      "wishlist": "Wishlist"
+    },
+    "footer": {
+      "quick_links": "Quick Links",
+      "support": "Support",
+      "about_us": "About Us",
+      "contact_us": "Contact Us",
+      "shipping_info": "Shipping Info",
+      "returns": "Returns",
+      "size_guide": "Size Guide",
+      "privacy_policy": "Privacy Policy",
+      "terms_of_service": "Terms of Service",
+      "refund_policy": "Refund Policy"
+    }
+  },
+  "homepage": {
+    "hero": {
+      "badge": "NEW COLLECTION 2025",
+      "title_line_1": "UNLEASH YOUR",
+      "title_line_2": "INNER WARRIOR",
+      "subtitle": "Professional MMA gear engineered for champions. Built for the fight, designed for victory.",
+      "cta_primary": "SHOP COLLECTION",
+      "cta_secondary": "WATCH VIDEO",
+      "scroll_indicator": "SCROLL"
+    },
+    "sections": {
+      "featured_collection": {
+        "label": "FIGHTER'S CHOICE",
+        "title": "BESTSELLING GEAR",
+        "view_all": "VIEW ALL PRODUCTS"
+      },
+      "categories": {
+        "label": "EXPLORE",
+        "title": "SHOP BY CATEGORY",
+        "striking": {
+          "label": "MASTER THE ART",
+          "title": "STRIKING EQUIPMENT",
+          "description": "Gloves, wraps, and protective gear for stand-up fighting"
+        },
+        "grappling": {
+          "label": "GROUND GAME",
+          "title": "GRAPPLING GEAR",
+          "description": "Rash guards, shorts, and accessories for ground fighting"
+        },
+        "training": {
+          "label": "TRAIN HARDER",
+          "title": "TRAINING EQUIPMENT",
+          "description": "Bags, pads, and equipment for intense training sessions"
+        }
+      },
+      "newsletter": {
+        "title": "JOIN THE FIGHT CLUB",
+        "subtitle": "Get exclusive access to new drops, fighter tips, and 15% off your first order",
+        "button": "SUBSCRIBE",
+        "placeholder": "Enter your email",
+        "success": "Welcome to the fight club!",
+        "error": "Please enter a valid email address"
+      }
+    }
+  },
+  "announcement": {
+    "bar": {
+      "text": "🔥 NEW FIGHT GEAR DROP - LIMITED STOCK AVAILABLE 🔥",
+      "link_text": "SHOP NOW",
+      "close": "Close announcement"
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "clear_all": "Clear All",
+    "apply": "Apply",
+    "categories": "Categories",
+    "price_range": "Price Range",
+    "brands": "Brands",
+    "sizes": "Sizes",
+    "colors": "Colors",
+    "availability": "Availability",
+    "in_stock": "In Stock",
+    "out_of_stock": "Out of Stock",
+    "on_sale": "On Sale",
+    "new_arrivals": "New Arrivals"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty",
+    "empty_message": "Start building your dream collection by adding products to your wishlist.",
+    "add_to_wishlist": "Add to Wishlist",
+    "remove_from_wishlist": "Remove from Wishlist",
+    "added_to_wishlist": "Added to wishlist!",
+    "removed_from_wishlist": "Removed from wishlist"
+  },
+  "notifications": {
+    "success": "Success!",
+    "error": "Error!",
+    "info": "Info",
+    "warning": "Warning!",
+    "close": "Close"
+  },
+  "errors": {
+    "general": {
+      "title": "Something went wrong",
+      "message": "Please try again later"
+    },
+    "form": {
+      "required": "This field is required",
+      "invalid_email": "Please enter a valid email address",
+      "password_too_short": "Password must be at least 8 characters",
+      "passwords_dont_match": "Passwords don't match"
+    },
+    "cart": {
+      "item_not_found": "Product not found",
+      "insufficient_stock": "Insufficient stock",
+      "invalid_quantity": "Invalid quantity"
+    }
+  },
+  "social": {
+    "share": "Share",
+    "facebook": "Share on Facebook",
+    "twitter": "Share on Twitter",
+    "pinterest": "Pin on Pinterest",
+    "email": "Share via Email"
+  },
+  "currency": {
+    "selector": {
+      "label": "Currency",
+      "default": "USD"
+    }
+  },
+  "language": {
+    "selector": {
+      "label": "Language",
+      "default": "English"
+    }
+  }
+}

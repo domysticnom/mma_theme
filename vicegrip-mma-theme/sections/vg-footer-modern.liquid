@@ -1,0 +1,757 @@
+<footer class="vg-footer" id="footer-{{ section.id }}">
+  <!-- Newsletter Section -->
+  {% if section.settings.show_newsletter %}
+    <div class="vg-footer-newsletter">
+      <div class="vg-container">
+        <div class="vg-newsletter-content">
+          <div class="vg-newsletter-header">
+            <h2 class="vg-newsletter-title">
+              <span class="vg-newsletter-title-line">STAY IN</span>
+              <span class="vg-newsletter-title-line">THE LOOP</span>
+            </h2>
+            <p class="vg-newsletter-subtitle">{{ section.settings.newsletter_subtitle | default: "Get exclusive access to new drops, fighter tips, and 15% off your first order" }}</p>
+          </div>
+          
+          <div class="vg-newsletter-form-wrapper">
+            {% form 'customer', class: 'vg-newsletter-form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="vg-newsletter-input-group">
+                <input 
+                  type="email" 
+                  name="contact[email]" 
+                  class="vg-newsletter-input" 
+                  placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email' }}"
+                  required
+                >
+                <button type="submit" class="vg-newsletter-submit">
+                  {{ section.settings.newsletter_button_text | default: 'SUBSCRIBE↓↓' }}
+                </button>
+              </div>
+            {% endform %}
+            
+            <div class="vg-newsletter-benefits">
+              <div class="vg-newsletter-icons">
+                <span class="vg-newsletter-icon">🔥</span>
+                <span class="vg-newsletter-icon">🥊</span>
+                <span class="vg-newsletter-icon">💪</span>
+              </div>
+              <div class="vg-newsletter-benefits-text">
+                {{ section.settings.newsletter_benefits | default: "EXCLUSIVE DROPSFIGHTER TIPS15% OFF FIRST ORDER" }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  
+  <!-- Footer Main Content -->
+  <div class="vg-footer-main">
+    <div class="vg-container">
+      <div class="vg-footer-content">
+        <!-- Brand Section -->
+        <div class="vg-footer-brand">
+          {% if section.settings.logo != blank %}
+            {{ section.settings.logo | image_url: width: 200 | image_tag:
+               alt: shop.name,
+               class: 'vg-footer-logo'
+            }}
+          {% else %}
+            <div class="vg-footer-logo-text">
+              <span class="vg-logo-primary">VICEGRIP</span>
+              <span class="vg-logo-secondary">MMA</span>
+            </div>
+          {% endif %}
+          
+          {% if section.settings.tagline != blank %}
+            <p class="vg-footer-tagline">{{ section.settings.tagline }}</p>
+          {% endif %}
+          
+          <!-- Social Media -->
+          {% if section.settings.show_social_media %}
+            <div class="vg-footer-social">
+              {% if section.settings.facebook_url != blank %}
+                <a href="{{ section.settings.facebook_url }}" class="vg-social-link" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                </a>
+              {% endif %}
+              
+              {% if section.settings.instagram_url != blank %}
+                <a href="{{ section.settings.instagram_url }}" class="vg-social-link" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323c-.875.807-2.026 1.297-3.323 1.297zm7.718-1.297c-.875.807-2.026 1.297-3.323 1.297s-2.448-.49-3.323-1.297c-.807-.875-1.297-2.026-1.297-3.323s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323z"/>
+                  </svg>
+                </a>
+              {% endif %}
+              
+              {% if section.settings.youtube_url != blank %}
+                <a href="{{ section.settings.youtube_url }}" class="vg-social-link" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </a>
+              {% endif %}
+              
+              {% if section.settings.twitter_url != blank %}
+                <a href="{{ section.settings.twitter_url }}" class="vg-social-link" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                  </svg>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+        
+        <!-- Footer Navigation -->
+        <div class="vg-footer-nav">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'menu' %}
+                <div class="vg-footer-menu" {{ block.shopify_attributes }}>
+                  <h3 class="vg-footer-menu-title">{{ block.settings.title | upcase }}</h3>
+                  {% if block.settings.menu != blank %}
+                    <ul class="vg-footer-menu-list">
+                      {% for link in block.settings.menu.links %}
+                        <li class="vg-footer-menu-item">
+                          <a href="{{ link.url }}" class="vg-footer-menu-link">{{ link.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              
+              {% when 'text' %}
+                <div class="vg-footer-text" {{ block.shopify_attributes }}>
+                  <h3 class="vg-footer-text-title">{{ block.settings.title | upcase }}</h3>
+                  <div class="vg-footer-text-content">{{ block.settings.text }}</div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer Bottom -->
+  {% if section.settings.show_footer_bottom %}
+    <div class="vg-footer-bottom">
+      <div class="vg-container">
+        <div class="vg-footer-bottom-content">
+          <!-- Copyright -->
+          <div class="vg-footer-copyright">
+            <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+          </div>
+          
+          <!-- Footer Links -->
+          <div class="vg-footer-bottom-links">
+            {% if section.settings.show_payment_icons %}
+              <div class="vg-payment-icons">
+                {% for type in shop.enabled_payment_types %}
+                  {{ type | payment_type_svg_tag: class: 'vg-payment-icon' }}
+                {% endfor %}
+              </div>
+            {% endif %}
+            
+            {% if section.settings.show_footer_links %}
+              <div class="vg-footer-legal">
+                {% if section.settings.privacy_policy_link != blank %}
+                  <a href="{{ section.settings.privacy_policy_link }}" class="vg-footer-legal-link">Privacy Policy</a>
+                {% endif %}
+                
+                {% if section.settings.terms_of_service_link != blank %}
+                  <a href="{{ section.settings.terms_of_service_link }}" class="vg-footer-legal-link">Terms of Service</a>
+                {% endif %}
+                
+                {% if section.settings.refund_policy_link != blank %}
+                  <a href="{{ section.settings.refund_policy_link }}" class="vg-footer-legal-link">Refund Policy</a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Modern",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show Newsletter Section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subtitle",
+      "label": "Newsletter Subtitle",
+      "default": "Don't miss out on exclusive gear drops and fight tips"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "label": "Subscribe Button Text",
+      "default": "SUBSCRIBE↓↓"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_benefits",
+      "label": "Benefits Text",
+      "default": "EXCLUSIVE DROPS • FIGHTER TIPS • INSIDER ACCESS"
+    },
+    {
+      "type": "header",
+      "content": "Brand Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Professional MMA gear engineered for champions"
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_media",
+      "label": "Show Social Media Icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "Twitter URL"
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_footer_bottom",
+      "label": "Show Footer Bottom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_footer_links",
+      "label": "Show Legal Links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "privacy_policy_link",
+      "label": "Privacy Policy Link"
+    },
+    {
+      "type": "url",
+      "id": "terms_of_service_link",
+      "label": "Terms of Service Link"
+    },
+    {
+      "type": "url",
+      "id": "refund_policy_link",
+      "label": "Refund Policy Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "About Us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Modern",
+      "blocks": [
+        {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "footer"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "title": "Support",
+            "menu": "footer"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "title": "About",
+            "text": "<p>VICEGRIP MMA is the premier destination for professional fighting gear. Engineered for champions, built for victory.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #footer-{{ section.id }} {
+    background: var(--vg-black);
+    color: var(--vg-white);
+  }
+  
+  /* Newsletter Section */
+  .vg-footer-newsletter {
+    background: var(--vg-black);
+    padding: 80px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .vg-newsletter-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .vg-newsletter-header {
+    margin-bottom: 40px;
+  }
+  
+  .vg-newsletter-title {
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    line-height: 0.8;
+    margin: 0 0 20px 0;
+    color: var(--vg-white);
+  }
+  
+  .vg-newsletter-title-line {
+    display: block;
+  }
+  
+  .vg-newsletter-subtitle {
+    font-size: 18px;
+    color: var(--vg-steel);
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  .vg-newsletter-form-wrapper {
+    margin-bottom: 30px;
+  }
+  
+  .vg-newsletter-form {
+    margin-bottom: 20px;
+  }
+  
+  .vg-newsletter-input-group {
+    display: flex;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .vg-newsletter-input {
+    flex: 1;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--vg-white);
+    padding: 15px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: all var(--vg-transition-base);
+  }
+  
+  .vg-newsletter-input::placeholder {
+    color: var(--vg-steel);
+  }
+  
+  .vg-newsletter-input:focus {
+    outline: none;
+    border-color: var(--vg-blood);
+    box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.2);
+  }
+  
+  .vg-newsletter-submit {
+    background: var(--vg-blood);
+    color: var(--vg-white);
+    border: 1px solid var(--vg-blood);
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all var(--vg-transition-base);
+    white-space: nowrap;
+  }
+  
+  .vg-newsletter-submit:hover {
+    background: var(--vg-crimson);
+    border-color: var(--vg-crimson);
+    transform: translateY(-2px);
+    box-shadow: var(--vg-shadow-blood);
+  }
+  
+  .vg-newsletter-benefits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .vg-newsletter-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+  }
+  
+  .vg-newsletter-icon {
+    animation: vg-bounce 2s infinite;
+  }
+  
+  .vg-newsletter-icon:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  .vg-newsletter-icon:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  
+  .vg-newsletter-benefits-text {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--vg-white);
+  }
+  
+  /* Footer Main */
+  .vg-footer-main {
+    background: var(--vg-charcoal);
+    padding: 80px 0 60px;
+  }
+  
+  .vg-footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+  }
+  
+  /* Brand Section */
+  .vg-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .vg-footer-logo {
+    max-height: 60px;
+    width: auto;
+  }
+  
+  .vg-footer-logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .vg-footer-logo-text .vg-logo-primary {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--vg-white);
+    letter-spacing: -2px;
+    line-height: 0.8;
+  }
+  
+  .vg-footer-logo-text .vg-logo-secondary {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--vg-blood);
+    letter-spacing: 1px;
+    margin-top: -2px;
+  }
+  
+  .vg-footer-tagline {
+    font-size: 16px;
+    color: var(--vg-steel);
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  /* Social Media */
+  .vg-footer-social {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .vg-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--vg-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--vg-transition-base);
+  }
+  
+  .vg-social-link:hover {
+    background: var(--vg-blood);
+    border-color: var(--vg-blood);
+    transform: translateY(-2px);
+  }
+  
+  /* Footer Navigation */
+  .vg-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+  }
+  
+  .vg-footer-menu-title,
+  .vg-footer-text-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--vg-white);
+  }
+  
+  .vg-footer-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .vg-footer-menu-item {
+    margin-bottom: 12px;
+  }
+  
+  .vg-footer-menu-link {
+    color: var(--vg-steel);
+    text-decoration: none;
+    transition: color var(--vg-transition-base);
+    font-size: 14px;
+  }
+  
+  .vg-footer-menu-link:hover {
+    color: var(--vg-blood);
+  }
+  
+  .vg-footer-text-content {
+    color: var(--vg-steel);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .vg-footer-text-content p {
+    margin: 0 0 12px 0;
+  }
+  
+  /* Footer Bottom */
+  .vg-footer-bottom {
+    background: var(--vg-charcoal);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 0;
+  }
+  
+  .vg-footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .vg-footer-copyright {
+    color: var(--vg-steel);
+    font-size: 14px;
+  }
+  
+  .vg-footer-copyright p {
+    margin: 0;
+  }
+  
+  .vg-footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  /* Payment Icons */
+  .vg-payment-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .vg-payment-icon {
+    height: 24px;
+    width: auto;
+    opacity: 0.7;
+    transition: opacity var(--vg-transition-base);
+  }
+  
+  .vg-payment-icon:hover {
+    opacity: 1;
+  }
+  
+  /* Footer Legal */
+  .vg-footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .vg-footer-legal-link {
+    color: var(--vg-steel);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color var(--vg-transition-base);
+  }
+  
+  .vg-footer-legal-link:hover {
+    color: var(--vg-blood);
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .vg-footer-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    .vg-footer-nav {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+    }
+    
+    .vg-newsletter-input-group {
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .vg-footer-newsletter {
+      padding: 60px 0;
+    }
+    
+    .vg-footer-main {
+      padding: 60px 0 40px;
+    }
+    
+    .vg-footer-nav {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    
+    .vg-footer-bottom-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .vg-footer-bottom-links {
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .vg-footer-legal {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .vg-footer-newsletter {
+      padding: 40px 0;
+    }
+    
+    .vg-footer-main {
+      padding: 40px 0 30px;
+    }
+    
+    .vg-footer-brand {
+      text-align: center;
+    }
+    
+    .vg-footer-social {
+      justify-content: center;
+    }
+  }
+</style>

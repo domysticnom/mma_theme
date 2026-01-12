@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICEGRIP MMA - Dominate The Cage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --vg-black: #0A0A0A;
+            --vg-blood: #8B0000;
+            --vg-steel: #E5E5E5;
+            --vg-white: #FFFFFF;
+            --vg-gradient: linear-gradient(135deg, #8B0000 0%, #0A0A0A 100%);
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: var(--vg-black);
+            color: var(--vg-white);
+            overflow-x: hidden;
+        }
+        
+        /* Announcement Bar */
+        .announcement-bar {
+            background: var(--vg-blood);
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .announcement-bar svg {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Header */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, var(--vg-white), var(--vg-steel));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--vg-steel);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--vg-blood);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vg-blood);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-icons button {
+            background: none;
+            border: none;
+            color: var(--vg-steel);
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .nav-icons button:hover {
+            color: var(--vg-blood);
+        }
+        
+        .cart-button {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--vg-blood);
+            color: var(--vg-white);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%230A0A0A"/><path fill="%238B0000" opacity="0.1" d="M0,540 Q480,400 960,540 T1920,540 L1920,1080 L0,1080 Z"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--vg-blood);
+            padding: 8px 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+        
+        .hero-title {
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+        }
+        
+        .hero-title .outline {
+            -webkit-text-stroke: 2px var(--vg-white);
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--vg-steel);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            gap: 20px;
+        }
+        
+        .btn-primary {
+            background: var(--vg-blood);
+            color: var(--vg-white);
+            padding: 18px 40px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.3s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--vg-white);
+            padding: 18px 40px;
+            border: 2px solid var(--vg-white);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--vg-white);
+            color: var(--vg-black);
+        }
+        
+        /* Floating Product Cards */
+        .floating-products {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .floating-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .floating-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--vg-blood);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+        
+        .floating-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        
+        .floating-card-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .floating-card-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--vg-blood);
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--vg-white);
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 3;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
+        
+        /* Featured Collection */
+        .featured-collection {
+            padding: 100px 40px;
+            background: linear-gradient(180deg, var(--vg-black) 0%, #1a1a1a 100%);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-label {
+            color: var(--vg-blood);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            position: relative;
+            background: var(--vg-black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            group: true;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--vg-blood);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--vg-blood);
+            padding: 5px 12px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        
+        .product-image-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px;
+            transition: bottom 0.3s;
+        }
+        
+        .product-card:hover .product-overlay {
+            bottom: 0;
+        }
+        
+        .quick-add-btn {
+            width: 100%;
+            background: var(--vg-blood);
+            color: var(--vg-white);
+            padding: 12px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quick-add-btn:hover {
+            background: #6B0000;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .price-current {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--vg-white);
+        }
+        
+        .price-original {
+            font-size: 16px;
+            color: var(--vg-steel);
+            text-decoration: line-through;
+        }
+        
+        .price-save {
+            background: var(--vg-blood);
+            padding: 2px 8px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Categories Grid */
+        .categories {
+            padding: 100px 40px;
+            background: var(--vg-black);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .category-card {
+            position: relative;
+            background: #1a1a1a;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-card:first-child {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+        
+        .category-card:hover {
+            transform: scale(0.98);
+        }
+        
+        .category-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover .category-bg {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+        }
+        
+        .category-label {
+            font-size: 12px;
+            color: var(--vg-blood);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .category-title {
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .category-count {
+            font-size: 14px;
+            color: var(--vg-steel);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 40px;
+            background: var(--vg-gradient);
+            text-align: center;
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-title {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-subtitle {
+            font-size: 16px;
+            color: var(--vg-steel);
+            margin-bottom: 40px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--vg-white);
+            font-size: 14px;
+        }
+        
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .newsletter-btn {
+            background: var(--vg-white);
+            color: var(--vg-black);
+            padding: 18px 40px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--vg-steel);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0A0A0A;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 40px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .footer-brand p {
+            color: var(--vg-steel);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--vg-steel);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--vg-blood);
+            color: var(--vg-blood);
+            transform: translateY(-2px);
+        }
+        
+        .social-links svg {
+            transition: transform 0.3s;
+        }
+        
+        .social-links a:hover svg {
+            transform: scale(1.1);
+        }
+        
+        .footer-column h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: var(--vg-steel);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--vg-blood);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-copy {
+            color: var(--vg-steel);
+            font-size: 14px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .payment-methods span {
+            padding: 5px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: var(--vg-steel);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .floating-products {
+                flex-wrap: wrap;
+                margin-top: 40px;
+            }
+            
+            .floating-card {
+                min-width: 140px;
+            }
+            
+            .scroll-indicator {
+                bottom: 20px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 250px);
+            }
+            
+            .category-card:first-child {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <span style="display: inline-flex; align-items: center; gap: 5px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C11 7 7 8 3 12C3 17 7.5 22 12 22C16.5 22 21 17 21 12C17 8 13 7 12 2ZM12 20C9 20 5 17 5 12C7 10 9 9 10 7C10 10 10 13 13 15C15 14 16 12 16 10C17 12 19 14 19 16C19 18 16 20 12 20Z"/>
+            </svg>
+            FREE SHIPPING ON ORDERS OVER $100 | 30% OFF TRAINING GEAR - CODE: FIGHTER30
+        </span>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">VICEGRIP MMA</div>
+            <ul class="nav-links">
+                <li><a href="#shop">SHOP</a></li>
+                <li><a href="#collections">COLLECTIONS</a></li>
+                <li><a href="#training">TRAINING</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+                <button aria-label="Cart" class="cart-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L6 9H22L19 2H9Z"/>
+                        <path d="M6 9H6.01"/>
+                        <path d="M11 13V19"/>
+                        <path d="M15 13V19"/>
+                        <path d="M18 9V19C18 20 17 21 16 21H10C9 21 8 20 8 19V9"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">NEW COLLECTION 2025</div>
+            <h1 class="hero-title">
+                UNLEASH YOUR<br>
+                <span class="outline">INNER WARRIOR</span>
+            </h1>
+            <p class="hero-subtitle">Professional MMA gear engineered for champions</p>
+            <div class="hero-cta">
+                <button class="btn-primary">SHOP COLLECTION</button>
+                <button class="btn-secondary">WATCH VIDEO</button>
+            </div>
+            
+            <!-- Floating Product Cards -->
+            <div class="floating-products">
+                <div class="floating-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect fill='%23333' width='100' height='100'/><text fill='%23999' x='50%' y='50%' text-anchor='middle' dy='.3em'>GLOVES</text></svg>" alt="Pro Gloves">
+                    <div class="floating-card-title">Pro Fight Gloves</div>
+                    <div class="floating-card-price">$149</div>
+                </div>
+                <div class="floating-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect fill='%23333' width='100' height='100'/><text fill='%23999' x='50%' y='50%' text-anchor='middle' dy='.3em'>SHORTS</text></svg>" alt="Fight Shorts">
+                    <div class="floating-card-title">Combat Shorts</div>
+                    <div class="floating-card-price">$89</div>
+                </div>
+                <div class="floating-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect fill='%23333' width='100' height='100'/><text fill='%23999' x='50%' y='50%' text-anchor='middle' dy='.3em'>GUARD</text></svg>" alt="Shin Guards">
+                    <div class="floating-card-title">Elite Shin Guards</div>
+                    <div class="floating-card-price">$119</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Featured Collection -->
+    <section class="featured-collection">
+        <div class="section-header">
+            <div class="section-label">FIGHTER'S CHOICE</div>
+            <h2 class="section-title">BESTSELLING GEAR</h2>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-badge">BESTSELLER</div>
+                <div class="product-image-container">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>PRO GLOVES</text></svg>" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="quick-add-btn">QUICK ADD +</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Venom Strike Pro Gloves</h3>
+                    <div class="product-price">
+                        <span class="price-current">$149</span>
+                        <span class="price-original">$189</span>
+                        <span class="price-save">SAVE 21%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">NEW</div>
+                <div class="product-image-container">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>FIGHT SHORTS</text></svg>" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="quick-add-btn">QUICK ADD +</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Predator Fight Shorts</h3>
+                    <div class="product-price">
+                        <span class="price-current">$89</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">LIMITED</div>
+                <div class="product-image-container">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>SHIN GUARDS</text></svg>" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="quick-add-btn">QUICK ADD +</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Titanium Shin Guards</h3>
+                    <div class="product-price">
+                        <span class="price-current">$119</span>
+                        <span class="price-original">$139</span>
+                        <span class="price-save">SAVE 14%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">PRO CHOICE</div>
+                <div class="product-image-container">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>HEADGEAR</text></svg>" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="quick-add-btn">QUICK ADD +</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Guardian Headgear Pro</h3>
+                    <div class="product-price">
+                        <span class="price-current">$129</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Grid -->
+    <section class="categories">
+        <div class="section-header">
+            <div class="section-label">EXPLORE</div>
+            <h2 class="section-title">SHOP BY CATEGORY</h2>
+        </div>
+        
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><rect fill='%23222' width='600' height='600'/><text fill='%23555' x='50%' y='50%' text-anchor='middle' dy='.3em'>STRIKING</text></svg>" alt="Striking" class="category-bg">
+                <div class="category-content">
+                    <div class="category-label">MASTER THE ART</div>
+                    <h3 class="category-title">STRIKING<br>EQUIPMENT</h3>
+                    <p class="category-count">152 PRODUCTS</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><rect fill='%23222' width='600' height='300'/><text fill='%23555' x='50%' y='50%' text-anchor='middle' dy='.3em'>GRAPPLING</text></svg>" alt="Grappling" class="category-bg">
+                <div class="category-content">
+                    <div class="category-label">GROUND GAME</div>
+                    <h3 class="category-title">GRAPPLING GEAR</h3>
+                    <p class="category-count">87 PRODUCTS</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><rect fill='%23222' width='600' height='300'/><text fill='%23555' x='50%' y='50%' text-anchor='middle' dy='.3em'>APPAREL</text></svg>" alt="Apparel" class="category-bg">
+                <div class="category-content">
+                    <div class="category-label">FIGHT STYLE</div>
+                    <h3 class="category-title">APPAREL</h3>
+                    <p class="category-count">234 PRODUCTS</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><rect fill='%23222' width='600' height='300'/><text fill='%23555' x='50%' y='50%' text-anchor='middle' dy='.3em'>TRAINING</text></svg>" alt="Training" class="category-bg">
+                <div class="category-content">
+                    <div class="category-label">LEVEL UP</div>
+                    <h3 class="category-title">TRAINING</h3>
+                    <p class="category-count">96 PRODUCTS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">JOIN THE FIGHT CLUB</h2>
+            <p class="newsletter-subtitle">Get exclusive access to new drops, fighter tips, and 15% off your first order</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email">
+                <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>VICEGRIP MMA</h3>
+                <p>Professional fight gear engineered for warriors. Train harder, fight smarter, dominate the cage.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Bestsellers</a></li>
+                    <li><a href="#">Sale</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Athletes</a></li>
+                    <li><a href="#">Sponsorship</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 VICEGRIP MMA. All rights reserved.</p>
+            <div class="payment-methods">
+                <span>VISA</span>
+                <span>MC</span>
+                <span>AMEX</span>
+                <span>PAYPAL</span>
+                <span>SHOP</span>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scroll for scroll indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', function() {
+            document.querySelector('.featured-collection').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% comment %}
+  VICEGRIP MMA - Scroll Indicator
+  Animated scroll indicator for hero sections
+{% endcomment %}
+
+<div class="vg-scroll-indicator" onclick="scrollToNextSection()">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 5v14M19 12l-7 7-7-7"/>
+  </svg>
+</div>
+
+<style>
+  .vg-scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--vg-white);
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    z-index: 3;
+    transition: opacity 0.3s ease;
+  }
+
+  .vg-scroll-indicator:hover {
+    opacity: 1;
+  }
+
+  @keyframes bounce {
+    0%, 100% { 
+      transform: translateX(-50%) translateY(0); 
+    }
+    50% { 
+      transform: translateX(-50%) translateY(10px); 
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .vg-scroll-indicator {
+      bottom: 20px;
+    }
+  }
+</style>
+
+<script>
+  function scrollToNextSection() {
+    const heroSection = document.querySelector('.banner');
+    const nextSection = heroSection ? heroSection.nextElementSibling : null;
+    
+    if (nextSection) {
+      nextSection.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }
+</script>

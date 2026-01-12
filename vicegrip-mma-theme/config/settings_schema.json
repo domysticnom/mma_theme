@@ -1,0 +1,264 @@
+[
+  {
+    "name": "VICEGRIP MMA Modern Theme",
+    "theme_name": "VICEGRIP MMA",
+    "theme_version": "3.0.0",
+    "theme_author": "VICEGRIP Development",
+    "theme_documentation_url": "https://vicegripmma.com/docs"
+  },
+  {
+    "name": "🎨 Brand Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "True Black",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_blood",
+        "label": "Blood Red",
+        "default": "#8B0000"
+      },
+      {
+        "type": "color",
+        "id": "color_steel",
+        "label": "Steel Gray",
+        "default": "#E5E5E5"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Pure White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Charcoal",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_crimson",
+        "label": "Crimson Hover",
+        "default": "#DC143C"
+      }
+    ]
+  },
+  {
+    "name": "⚙️ Global Settings",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_announcement_bar",
+        "label": "Enable Announcement Bar",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_floating_cards",
+        "label": "Enable Floating Product Cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_view",
+        "label": "Enable Quick View",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable Wishlist",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart Type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "range",
+        "id": "products_per_page",
+        "label": "Products per page",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "🏠 Homepage",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Hero Section"
+      },
+      {
+        "type": "text",
+        "id": "hero_badge",
+        "label": "Hero Badge Text",
+        "default": "NEW COLLECTION 2025"
+      },
+      {
+        "type": "text",
+        "id": "hero_title_1",
+        "label": "Hero Title Line 1",
+        "default": "UNLEASH YOUR"
+      },
+      {
+        "type": "text",
+        "id": "hero_title_2",
+        "label": "Hero Title Line 2",
+        "default": "INNER WARRIOR"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_subtitle",
+        "label": "Hero Subtitle",
+        "default": "Professional MMA gear engineered for champions"
+      },
+      {
+        "type": "text",
+        "id": "hero_cta_primary",
+        "label": "Primary CTA Text",
+        "default": "SHOP COLLECTION"
+      },
+      {
+        "type": "url",
+        "id": "hero_cta_primary_link",
+        "label": "Primary CTA Link"
+      },
+      {
+        "type": "text",
+        "id": "hero_cta_secondary",
+        "label": "Secondary CTA Text",
+        "default": "WATCH VIDEO"
+      },
+      {
+        "type": "url",
+        "id": "hero_cta_secondary_link",
+        "label": "Secondary CTA Link"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_background",
+        "label": "Hero Background Image"
+      },
+      {
+        "type": "url",
+        "id": "hero_video",
+        "label": "Hero Background Video URL"
+      }
+    ]
+  },
+  {
+    "name": "🛍️ Shop & Collections",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Collection Page"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_collection_filters",
+        "label": "Enable Collection Filters",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_collection_sorting",
+        "label": "Enable Collection Sorting",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_collection_view_toggle",
+        "label": "Enable Grid/List View Toggle",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "collection_sidebar_width",
+        "label": "Filter Sidebar Width",
+        "min": 240,
+        "max": 320,
+        "step": 20,
+        "default": 280,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "📱 Mobile & Responsiveness",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Mobile Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_mobile_drawer",
+        "label": "Enable Mobile Navigation Drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_mobile_filters",
+        "label": "Enable Mobile Filter Drawer",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "mobile_breakpoint",
+        "label": "Mobile Breakpoint",
+        "min": 768,
+        "max": 1024,
+        "step": 16,
+        "default": 768,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "🚀 Performance",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Performance Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_lazy_loading",
+        "label": "Enable Lazy Loading",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_critical_css",
+        "label": "Inline Critical CSS",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_image_optimization",
+        "label": "Enable Image Optimization",
+        "default": true
+      }
+    ]
+  }
+]

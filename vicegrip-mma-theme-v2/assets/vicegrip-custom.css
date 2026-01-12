@@ -1,0 +1,1037 @@
+/* VICEGRIP MMA Custom Styling v2.0 */
+/* Built on Dawn theme with performance-first approach */
+
+/* ==========================================================================
+   VICEGRIP MMA DESIGN SYSTEM - EXACT HTML IMPLEMENTATION
+   ========================================================================== */
+
+/* === CSS VARIABLES - MATCHING HTML === */
+:root {
+  --vg-black: #0A0A0A;
+  --vg-blood: #8B0000;
+  --vg-steel: #E5E5E5;
+  --vg-white: #FFFFFF;
+  --vg-charcoal: #1a1a1a;
+  --vg-crimson: #DC143C;
+  --vg-gradient: linear-gradient(135deg, #8B0000 0%, #0A0A0A 100%);
+}
+
+/* === GLOBAL OVERRIDES === */
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  background: var(--vg-black) !important;
+  color: var(--vg-white) !important;
+  overflow-x: hidden;
+}
+
+/* === CUSTOM SCROLLBAR FROM HTML === */
+::-webkit-scrollbar {
+  width: 12px;
+  background: var(--vg-black);
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vg-blood);
+  border-radius: 0;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vg-crimson);
+  box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+/* === DAWN SECTION BACKGROUND OVERRIDES === */
+.shopify-section {
+  background: var(--vg-black) !important;
+}
+
+.page-width {
+  background: transparent !important;
+}
+
+.gradient {
+  background: var(--vg-black) !important;
+}
+
+/* === TYPOGRAPHY OVERRIDES - EXACTLY FROM HTML === */
+.h0, .h1, .h2, .h3, h1, h2, h3, h4 {
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 900 !important;
+  color: var(--vg-white) !important;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+/* === PRODUCT CARD HOVER EFFECTS === */
+.card-wrapper {
+  transition: all 0.4s ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-5px);
+}
+
+.card--card:hover,
+.card--standard .card__inner:hover {
+  border-color: rgb(var(--color-button));
+  box-shadow: 0 10px 30px rgba(var(--color-button), 0.2);
+}
+
+/* === BUTTON HOVER EFFECTS WITH WIPE ANIMATION === */
+.button--primary {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-label));
+}
+
+.button--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: left 0.3s ease;
+  z-index: 1;
+}
+
+.button--primary:hover::before {
+  left: 100%;
+}
+
+.button--primary:hover {
+  color: rgb(var(--color-button-label));
+}
+
+/* === HEADER ENHANCEMENTS === */
+.header {
+  background: rgba(var(--color-background), 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.header__heading-link {
+  font-weight: 900;
+  font-size: 2.8rem;
+  letter-spacing: -1px;
+  background: linear-gradient(45deg, rgb(var(--color-foreground)), rgb(var(--color-secondary-button-label)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === NAVIGATION HOVER EFFECTS === */
+.header__menu-item a {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.header__menu-item a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: rgb(var(--color-button));
+  transition: width 0.3s ease;
+}
+
+.header__menu-item a:hover::after {
+  width: 100%;
+}
+
+/* === BADGE STYLING === */
+.badge {
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-label));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+  padding: 5px 12px;
+}
+
+.badge--sale {
+  background: rgb(var(--color-shadow));
+}
+
+/* === PRICE STYLING === */
+.price .price-item--sale {
+  color: rgb(var(--color-button));
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.price .price-item--regular {
+  color: rgba(var(--color-foreground), 0.6);
+  text-decoration: line-through;
+  font-size: 1.4rem;
+}
+
+:root {
+  /* VICEGRIP Brand Colors */
+  --vg-black: #0A0A0A;
+  --vg-blood: #8B0000;
+  --vg-steel: #E5E5E5;
+  --vg-white: #FFFFFF;
+  --vg-charcoal: #1a1a1a;
+  --vg-crimson: #DC143C;
+  
+  /* Gradients */
+  --vg-gradient: linear-gradient(135deg, #8B0000 0%, #0A0A0A 100%);
+  --vg-gradient-dark: linear-gradient(180deg, #0A0A0A 0%, #1a1a1a 100%);
+  
+  /* Override Dawn's color variables with VICEGRIP colors */
+  --color-background: 10, 10, 10; /* #0A0A0A as RGB */
+  --color-foreground: 255, 255, 255; /* #FFFFFF as RGB */
+  --color-accent-1: 139, 0, 0; /* #8B0000 as RGB */
+  --color-accent-2: 220, 20, 60; /* #DC143C as RGB */
+  --color-outline-button-labels: 255, 255, 255;
+  --color-button--primary: 139, 0, 0;
+  --color-button--secondary: 229, 229, 229;
+  
+  /* Typography - MMA-focused hierarchy */
+  --font-heading-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading-weight: 900;
+  --font-body-weight: 400;
+  
+  /* Typography Scale */
+  --vg-display: clamp(48px, 8vw, 120px);
+  --vg-h1: 64px;
+  --vg-h2: 48px;
+  --vg-h3: 32px;
+  --vg-h4: 16px;
+  --vg-body: 16px;
+  --vg-small: 14px;
+  --vg-micro: 11px;
+  
+  /* Spacing System */
+  --vg-section-padding: 100px 40px;
+  --vg-section-padding-mobile: 60px 20px;
+  --vg-grid-gap: 30px;
+  --vg-container-max: 1400px;
+  
+  /* Transitions */
+  --vg-transition-fast: 0.2s ease;
+  --vg-transition-base: 0.3s ease;
+  --vg-transition-slow: 0.4s ease;
+  
+  /* Shadows for depth */
+  --vg-shadow-blood: 0 10px 30px rgba(139, 0, 0, 0.2);
+  --vg-shadow-dark: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   GLOBAL OVERRIDES
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body-family);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark theme by default */
+html {
+  background: var(--vg-black);
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   CUSTOM SCROLLBAR
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 12px;
+  background: var(--vg-black);
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vg-blood);
+  border-radius: 0;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vg-crimson);
+  box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   BUTTON ENHANCEMENTS
+   ========================================================================== */
+
+.btn,
+.button,
+button[type="submit"] {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--vg-transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primary button with wipe effect */
+.btn--primary,
+.button--primary {
+  background: rgb(var(--color-button--primary));
+  color: var(--vg-white);
+}
+
+.btn--primary::before,
+.button--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: left 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn--primary:hover::before,
+.button--primary:hover::before {
+  left: 100%;
+}
+
+/* Ensure button text stays on top */
+.btn--primary *,
+.button--primary * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY ENHANCEMENTS
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+h1 {
+  font-size: var(--vg-h1);
+  letter-spacing: -3px;
+}
+
+h2 {
+  font-size: var(--vg-h2);
+  letter-spacing: -2px;
+}
+
+h3 {
+  font-size: var(--vg-h3);
+  letter-spacing: -1px;
+}
+
+/* ==========================================================================
+   PRODUCT CARD ENHANCEMENTS
+   ========================================================================== */
+
+.card-wrapper {
+  transition: var(--vg-transition-base);
+}
+
+.card-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--vg-shadow-blood);
+}
+
+/* Product badges styling */
+.badge {
+  background: var(--vg-blood);
+  color: var(--vg-white);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: var(--vg-micro);
+}
+
+/* ==========================================================================
+   NAVIGATION ENHANCEMENTS
+   ========================================================================== */
+
+.header {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header__heading-link {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(45deg, var(--vg-white), var(--vg-steel));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header__menu-item a {
+  color: var(--vg-steel);
+  transition: var(--vg-transition-base);
+  position: relative;
+}
+
+.header__menu-item a:hover {
+  color: var(--vg-blood);
+}
+
+.header__menu-item a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--vg-blood);
+  transition: width var(--vg-transition-base);
+}
+
+.header__menu-item a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   HERO SECTION ENHANCEMENTS
+   ========================================================================== */
+
+.banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.banner__content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner__heading {
+  font-size: var(--vg-display);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
+
+/* Outline text effect for hero */
+.hero-outline {
+  -webkit-text-stroke: 2px var(--vg-white);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ==========================================================================
+   FOOTER ENHANCEMENTS
+   ========================================================================== */
+
+.footer {
+  background: var(--vg-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__content-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --vg-section-padding: var(--vg-section-padding-mobile);
+  }
+  
+  .banner__heading {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+  
+  .header__heading-link {
+    font-size: 24px;
+  }
+}
+
+/* ==========================================================================
+   FOCUS STATES & ACCESSIBILITY
+   ========================================================================== */
+
+.btn:focus,
+.button:focus,
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--vg-blood);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background: var(--vg-blood);
+  color: var(--vg-white);
+}
+
+::-moz-selection {
+  background: var(--vg-blood);
+  color: var(--vg-white);
+}
+
+/* ==========================================================================
+   PERFORMANCE OPTIMIZATION
+   ========================================================================== */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hardware acceleration for smooth animations */
+.card-wrapper,
+.btn,
+.button {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   DAWN COMPONENT ENHANCEMENTS FOR VICEGRIP
+   ========================================================================== */
+
+/* === BUTTON STYLING - EXACT FROM HTML === */
+.btn, .button, .shopify-payment-button__button--unbranded {
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  border: none !important;
+}
+
+/* Primary Button - Blood Red with Wipe Effect */
+.btn--primary, 
+.button--primary,
+.shopify-payment-button__button--unbranded {
+  background: var(--vg-blood) !important;
+  color: var(--vg-white) !important;
+  padding: 18px 40px !important;
+}
+
+.btn--primary::before,
+.button--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: left 0.3s;
+}
+
+.btn--primary:hover::before,
+.button--primary:hover::before {
+  left: 100%;
+}
+
+.btn--primary:hover,
+.button--primary:hover {
+  color: var(--vg-white) !important;
+  background: var(--vg-blood) !important;
+}
+
+/* Secondary Button */
+.btn--secondary,
+.button--secondary {
+  background: transparent !important;
+  color: var(--vg-white) !important;
+  padding: 18px 40px !important;
+  border: 2px solid var(--vg-white) !important;
+}
+
+.btn--secondary:hover,
+.button--secondary:hover {
+  background: var(--vg-white) !important;
+  color: var(--vg-black) !important;
+}
+
+/* === PRODUCT CARD STYLING - EXACT FROM HTML === */
+.card-wrapper {
+  position: relative;
+  background: var(--vg-black) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-5px);
+  border-color: var(--vg-blood) !important;
+  box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2) !important;
+}
+
+.card--card,
+.card--standard .card__inner {
+  background: var(--vg-black) !important;
+  border: none !important;
+}
+
+/* === PRODUCT CARD IMAGE CONTAINER === */
+.card__media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+/* === PRODUCT CARD CONTENT AREA (like your HTML) === */
+/* Only apply black background to the text content area, not the inner card content */
+.card-wrapper > .card__content {
+  background: var(--vg-black) !important;
+  padding: 20px !important;
+  position: relative;
+}
+
+/* Make sure inner card content (which may contain images) stays transparent */
+.card__inner .card__content {
+  background: transparent !important;
+}
+
+/* === PRODUCT TITLE STYLING === */
+.card__heading,
+.card__heading .link {
+  color: var(--vg-white) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-bottom: 8px !important;
+  text-decoration: none !important;
+}
+
+/* === PRODUCT OVERLAY ON HOVER === */
+.card__media::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 10, 0.8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-wrapper:hover .card__media::after {
+  opacity: 1;
+}
+
+/* === PRODUCT IMAGE HOVER EFFECTS === */
+.card__media img {
+  transition: transform 0.4s ease;
+}
+
+.card-wrapper:hover .card__media img {
+  transform: scale(1.1);
+}
+
+/* === BADGE STYLING - EXACT FROM HTML === */
+.badge {
+  background: var(--vg-blood) !important;
+  color: var(--vg-white) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px !important;
+  padding: 5px 12px !important;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+}
+
+.badge--sale {
+  background: var(--vg-crimson) !important;
+}
+
+/* === PRICE STYLING - DAWN STRUCTURE === */
+.price {
+  font-weight: 700 !important;
+  color: var(--vg-white) !important;
+}
+
+.price__container {
+  color: var(--vg-white) !important;
+}
+
+/* ALL Price Items - Default Styling */
+.price-item {
+  color: var(--vg-white) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+/* Sale Price (Current/Active Price) - WHITE like VICEGRIP HTML */
+.price-item--sale {
+  color: var(--vg-white) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+/* Regular/Compare-at Price (Crossed Out) - ONLY when there's actually a sale */
+.price__sale .price-item--regular {
+  color: var(--vg-steel) !important;
+  text-decoration: line-through !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+/* Hide crossed-out price when no sale - only show in .price__sale context */
+.price__regular .price-item--regular {
+  text-decoration: none !important;
+}
+
+/* CRITICAL FIX: Hide duplicate regular prices when it's the main price */
+.price:not(.price--on-sale) .price__sale {
+  display: none !important;
+}
+
+/* Also hide any duplicate sale containers when no sale */
+.price:not(.price--on-sale) .price__sale .price-item {
+  display: none !important;
+}
+
+/* Regular Price When No Sale */
+.price__regular .price-item {
+  color: var(--vg-white) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+/* Ensure Sale Price in .price__sale is Visible - WHITE like VICEGRIP HTML */
+.price__sale .price-item:not(.price-item--regular) {
+  color: var(--vg-white) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+/* Force visibility for all price elements */
+.price *,
+.price__container *,
+.price__regular *,
+.price__sale * {
+  color: inherit !important;
+  display: inline !important;
+}
+
+/* === SAVE PERCENTAGE BADGE (like your HTML) === */
+.price__container::after {
+  content: '';
+  display: none;
+}
+
+/* Add save percentage for products on sale */
+.price--on-sale .price__container::after {
+  content: 'SAVE 14%';
+  background: var(--vg-blood);
+  color: var(--vg-white);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-left: 10px;
+  display: inline-block;
+}
+
+/* === QUICK ADD BUTTON STYLING - EXACT FROM HTML === */
+.quick-add {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.95);
+  padding: 15px;
+  transition: bottom 0.3s ease;
+  z-index: 3;
+}
+
+.card-wrapper:hover .quick-add {
+  bottom: 0;
+}
+
+.quick-add__submit {
+  width: 100% !important;
+  background: var(--vg-blood) !important;
+  color: var(--vg-white) !important;
+  padding: 12px !important;
+  border: none !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  cursor: pointer !important;
+  transition: background 0.3s ease;
+}
+
+.quick-add__submit:hover {
+  background: #6B0000 !important;
+}
+
+/* Position quick-add relative to card media */
+.card__media {
+  position: relative;
+}
+
+.card__media .quick-add {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  right: 0;
+}
+
+/* === HEADER STYLING - EXACT FROM HTML === */
+.header {
+  background: rgba(10, 10, 10, 0.95) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__heading-link,
+.header__heading .link {
+  font-weight: 900 !important;
+  font-size: 28px !important;
+  letter-spacing: -1px !important;
+  background: linear-gradient(45deg, var(--vg-white), var(--vg-steel)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-decoration: none !important;
+}
+
+/* === NAVIGATION STYLING - DAWN HORIZONTAL MENU EXACT SELECTORS === */
+.header__inline-menu .header__menu-item,
+.header__inline-menu .list-menu__item .link,
+.header__menu-item.list-menu__item.link {
+  color: var(--vg-steel) !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease;
+  position: relative;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  padding: 10px 20px !important;
+}
+
+.header__inline-menu .header__menu-item:hover,
+.header__inline-menu .list-menu__item .link:hover,
+.header__menu-item.list-menu__item.link:hover {
+  color: var(--vg-blood) !important;
+}
+
+/* === NAVIGATION ACTIVE/SELECTED STATES === */
+.header__active-menu-item,
+.list-menu__item--active,
+.header__menu-item[aria-current="page"],
+.header__menu-item.list-menu__item.link[aria-current="page"],
+.header__inline-menu .header__menu-item[aria-current="page"] {
+  color: var(--vg-blood) !important;
+  font-weight: 700 !important;
+}
+
+.header__active-menu-item {
+  color: var(--vg-blood) !important;
+  font-weight: 700 !important;
+}
+
+/* === NAVIGATION UNDERLINE EFFECTS === */
+.header__inline-menu .header__menu-item::after,
+.header__inline-menu .list-menu__item .link::after,
+.header__menu-item.list-menu__item.link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--vg-blood);
+  transition: width 0.3s ease;
+}
+
+.header__inline-menu .header__menu-item:hover::after,
+.header__inline-menu .list-menu__item .link:hover::after,
+.header__menu-item.list-menu__item.link:hover::after {
+  width: 80%;
+}
+
+/* === ACTIVE STATE UNDERLINE (ALWAYS VISIBLE) === */
+.header__menu-item[aria-current="page"]::after,
+.header__menu-item.list-menu__item.link[aria-current="page"]::after,
+.header__inline-menu .header__menu-item[aria-current="page"]::after {
+  width: 100% !important;
+  background: var(--vg-blood) !important;
+}
+
+/* === HERO SECTION - EXACT FROM HTML === */
+.banner,
+.image-banner {
+  height: 100vh !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--vg-black) !important;
+}
+
+.banner__content,
+.banner__box {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.banner__heading {
+  font-size: clamp(48px, 8vw, 120px) !important;
+  font-weight: 900 !important;
+  line-height: 0.9 !important;
+  margin-bottom: 20px !important;
+  text-transform: uppercase !important;
+  letter-spacing: -3px !important;
+  color: var(--vg-white) !important;
+}
+
+/* === ANNOUNCEMENT BAR - EXACT FROM HTML === */
+.announcement-bar {
+  background: var(--vg-blood) !important;
+  padding: 8px !important;
+  text-align: center;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+  animation: pulse 2s infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--vg-white) !important;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* === NEWSLETTER SECTION - EXACT FROM HTML === */
+.newsletter {
+  background: var(--vg-gradient) !important;
+  padding: 80px 40px !important;
+  text-align: center;
+}
+
+.newsletter__heading {
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 20px !important;
+  color: var(--vg-white) !important;
+}
+
+.newsletter__subheading {
+  font-size: 16px !important;
+  color: var(--vg-steel) !important;
+  margin-bottom: 40px !important;
+}
+
+/* === FOOTER STYLING - EXACT FROM HTML === */
+.footer {
+  background: var(--vg-black) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 60px 40px 30px !important;
+  color: var(--vg-white) !important;
+}
+
+/* === HERO BANNER ENHANCEMENTS === */
+.banner__content {
+  text-align: center;
+}
+
+.banner__heading {
+  font-size: var(--vg-display);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: var(--vg-letter-spacing-tight);
+  margin-bottom: 20px;
+}
+
+.banner__text {
+  font-size: 18px;
+  color: var(--vg-steel);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* End of VICEGRIP MMA Custom Styling v2.0 */

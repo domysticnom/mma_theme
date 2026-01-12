@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All - VICEGRIP MMA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --vg-black: #0A0A0A;
+            --vg-blood: #8B0000;
+            --vg-steel: #E5E5E5;
+            --vg-white: #FFFFFF;
+            --vg-gradient: linear-gradient(135deg, #8B0000 0%, #0A0A0A 100%);
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: var(--vg-black);
+            color: var(--vg-white);
+        }
+        
+        /* Custom Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+            background: var(--vg-black);
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--vg-blood);
+            border-radius: 0;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DC143C;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb:active {
+            background: #FF0000;
+        }
+        
+        /* Firefox Scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--vg-blood) rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Header (Simplified for space) */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 40px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+        
+        /* Collection Hero */
+        .collection-hero {
+            background: linear-gradient(180deg, #1a1a1a 0%, var(--vg-black) 100%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .collection-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--vg-blood) 0%, transparent 70%);
+            opacity: 0.05;
+            animation: rotate 30s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .collection-title {
+            font-size: 64px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .collection-subtitle {
+            font-size: 18px;
+            color: var(--vg-steel);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .collection-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--vg-blood);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--vg-steel);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Filter Bar */
+        .filter-bar {
+            background: #1a1a1a;
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+        
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .filter-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .filter-toggle {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--vg-white);
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .filter-toggle:hover {
+            border-color: var(--vg-blood);
+            color: var(--vg-blood);
+        }
+        
+        .filter-toggle.active {
+            background: var(--vg-blood);
+            border-color: var(--vg-blood);
+        }
+        
+        .quick-filters {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .quick-filter {
+            background: rgba(139, 0, 0, 0.1);
+            border: 1px solid var(--vg-blood);
+            color: var(--vg-blood);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .quick-filter:hover {
+            background: var(--vg-blood);
+            color: var(--vg-white);
+        }
+        
+        .filter-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .results-count {
+            color: var(--vg-steel);
+            font-size: 14px;
+        }
+        
+        .sort-dropdown {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--vg-white);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .view-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--vg-steel);
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-btn.active {
+            background: var(--vg-blood);
+            border-color: var(--vg-blood);
+            color: var(--vg-white);
+        }
+        
+        /* Sidebar Filters */
+        .shop-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            gap: 40px;
+        }
+        
+        .filter-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .filter-sidebar.hidden {
+            display: none;
+        }
+        
+        .filter-group {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+        
+        .filter-group-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .filter-group-title::after {
+            content: '−';
+            font-size: 20px;
+            color: var(--vg-steel);
+        }
+        
+        .filter-group.collapsed .filter-group-title::after {
+            content: '+';
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .filter-group.collapsed .filter-options {
+            display: none;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-option:hover {
+            color: var(--vg-blood);
+        }
+        
+        .filter-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .filter-checkbox.checked {
+            background: var(--vg-blood);
+            border-color: var(--vg-blood);
+        }
+        
+        .filter-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--vg-white);
+            font-size: 12px;
+        }
+        
+        .filter-label {
+            font-size: 14px;
+            color: var(--vg-steel);
+        }
+        
+        .filter-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Price Range Slider */
+        .price-range {
+            margin-top: 20px;
+        }
+        
+        .price-slider-container {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .price-slider-track {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            margin: 20px 0;
+            border-radius: 2px;
+        }
+        
+        .price-slider-range {
+            height: 100%;
+            background: var(--vg-blood);
+            position: absolute;
+            border-radius: 2px;
+        }
+        
+        .price-slider-wrapper {
+            position: relative;
+            height: 4px;
+        }
+        
+        input[type="range"] {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            pointer-events: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            margin: 0;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--vg-white);
+            border: 2px solid var(--vg-blood);
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: all;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--vg-white);
+            border: 2px solid var(--vg-blood);
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: all;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+        
+        input[type="range"]::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--vg-steel);
+        }
+        
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .price-input-wrapper:focus-within {
+            border-color: var(--vg-blood);
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        .price-prefix {
+            position: absolute;
+            left: 12px;
+            color: var(--vg-steel);
+            font-size: 14px;
+            pointer-events: none;
+        }
+        
+        .price-input {
+            background: transparent;
+            border: none;
+            color: var(--vg-white);
+            padding: 8px 12px 8px 24px;
+            width: 80px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        /* Hide number input arrows */
+        .price-input::-webkit-inner-spin-button,
+        .price-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .price-input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        .price-separator {
+            color: var(--vg-steel);
+            font-size: 14px;
+        }
+        
+        /* Product Grid */
+        .products-container {
+            flex: 1;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+        
+        .product-card {
+            position: relative;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--vg-blood);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
+        }
+        
+        .product-grid.list-view .product-card {
+            display: flex;
+            height: 200px;
+        }
+        
+        .product-badges {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .product-badge {
+            background: var(--vg-blood);
+            padding: 5px 12px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        
+        .product-badge.new {
+            background: var(--vg-white);
+            color: var(--vg-black);
+        }
+        
+        .product-badge.sale {
+            background: #FF4444;
+        }
+        
+        .product-wishlist {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        
+        .product-wishlist:hover {
+            background: var(--vg-blood);
+            border-color: var(--vg-blood);
+        }
+        
+        .product-image-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+        
+        .product-grid.list-view .product-image-container {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .product-image-alt {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .product-card:hover .product-image-alt {
+            opacity: 1;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px;
+            transition: bottom 0.3s;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .product-card:hover .product-overlay {
+            bottom: 0;
+        }
+        
+        .quick-add-btn {
+            flex: 1;
+            background: var(--vg-blood);
+            color: var(--vg-white);
+            padding: 12px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 12px;
+        }
+        
+        .quick-add-btn:hover {
+            background: #6B0000;
+        }
+        
+        .quick-view-btn {
+            background: transparent;
+            border: 1px solid var(--vg-white);
+            color: var(--vg-white);
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-view-btn:hover {
+            background: var(--vg-white);
+            color: var(--vg-black);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-grid.list-view .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .product-category {
+            font-size: 11px;
+            color: var(--vg-blood);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-description {
+            display: none;
+            font-size: 14px;
+            color: var(--vg-steel);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .product-grid.list-view .product-description {
+            display: block;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .stars {
+            color: #FFD700;
+            font-size: 14px;
+        }
+        
+        .rating-count {
+            font-size: 12px;
+            color: var(--vg-steel);
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .price-current {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--vg-white);
+        }
+        
+        .price-original {
+            font-size: 16px;
+            color: var(--vg-steel);
+            text-decoration: line-through;
+        }
+        
+        .price-save {
+            background: var(--vg-blood);
+            padding: 2px 8px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-variants {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .variant-color {
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .variant-color:hover {
+            transform: scale(1.2);
+            border-color: var(--vg-blood);
+        }
+        
+        /* Load More */
+        .load-more {
+            text-align: center;
+            padding: 60px 40px;
+        }
+        
+        .load-more-btn {
+            background: transparent;
+            border: 2px solid var(--vg-blood);
+            color: var(--vg-blood);
+            padding: 18px 60px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .load-more-btn:hover {
+            background: var(--vg-blood);
+            color: var(--vg-white);
+        }
+        
+        .load-progress {
+            font-size: 14px;
+            color: var(--vg-steel);
+            margin-top: 20px;
+        }
+        
+        /* Active Filters Bar */
+        .active-filters {
+            background: rgba(139, 0, 0, 0.1);
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .active-filters-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--vg-steel);
+        }
+        
+        .active-filter-tag {
+            background: var(--vg-blood);
+            padding: 6px 12px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remove-filter {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .remove-filter:hover {
+            opacity: 1;
+        }
+        
+        .clear-all {
+            margin-left: auto;
+            background: transparent;
+            border: none;
+            color: var(--vg-blood);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .filter-sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                background: var(--vg-black);
+                z-index: 200;
+                transition: left 0.3s;
+                overflow-y: auto;
+                padding: 20px;
+                max-height: 100vh;
+            }
+            
+            .filter-sidebar.active {
+                left: 0;
+                box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            }
+            
+            .shop-layout {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .collection-title {
+                font-size: 36px;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-left,
+            .filter-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simplified Header -->
+    <header>
+        <nav>
+            <div class="logo">VICEGRIP MMA</div>
+            <div>SHOP ALL GEAR</div>
+        </nav>
+    </header>
+    
+    <!-- Collection Hero -->
+    <section class="collection-hero">
+        <h1 class="collection-title">ALL FIGHT GEAR</h1>
+        <p class="collection-subtitle">Professional equipment trusted by champions worldwide</p>
+        <div class="collection-stats">
+            <div class="stat">
+                <div class="stat-number">247</div>
+                <div class="stat-label">Products</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Fighters</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="filter-container">
+            <div class="filter-left">
+                <button class="filter-toggle" onclick="toggleFilters()">
+                    ☰ FILTERS
+                </button>
+                <div class="quick-filters">
+                    <button class="quick-filter">NEW ARRIVALS</button>
+                    <button class="quick-filter">ON SALE</button>
+                    <button class="quick-filter">BESTSELLERS</button>
+                </div>
+            </div>
+            <div class="filter-right">
+                <span class="results-count">247 products</span>
+                <select class="sort-dropdown">
+                    <option>Featured</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest</option>
+                    <option>Best Rated</option>
+                </select>
+                <div class="view-toggle">
+                    <button class="view-btn active">⊞</button>
+                    <button class="view-btn">☰</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Active Filters -->
+    <div class="active-filters" style="display: none;">
+        <span class="active-filters-label">ACTIVE FILTERS:</span>
+        <span class="active-filter-tag">
+            Gloves <span class="remove-filter">×</span>
+        </span>
+        <span class="active-filter-tag">
+            $50 - $150 <span class="remove-filter">×</span>
+        </span>
+        <button class="clear-all">Clear All</button>
+    </div>
+    
+    <!-- Shop Layout -->
+    <div class="shop-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-group">
+                <div class="filter-group-title">CATEGORY</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Gloves</span>
+                        <span class="filter-count">(45)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Protective Gear</span>
+                        <span class="filter-count">(38)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Fight Shorts</span>
+                        <span class="filter-count">(52)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Training Equipment</span>
+                        <span class="filter-count">(67)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Apparel</span>
+                        <span class="filter-count">(45)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-title">PRICE</div>
+                <div class="filter-options">
+                    <div class="price-range">
+                        <div class="price-slider-container">
+                            <div class="price-slider-track">
+                                <div class="price-slider-range" id="priceRange"></div>
+                            </div>
+                            <div class="price-slider-wrapper">
+                                <input type="range" id="priceMin" min="0" max="500" value="50">
+                                <input type="range" id="priceMax" min="0" max="500" value="350">
+                            </div>
+                        </div>
+                        <div class="price-values">
+                            <span id="minValue">$50</span>
+                            <span id="maxValue">$350</span>
+                        </div>
+                        <div class="price-inputs">
+                            <div class="price-input-wrapper">
+                                <span class="price-prefix">$</span>
+                                <input type="number" class="price-input" id="minInput" value="50" min="0" max="500">
+                            </div>
+                            <span class="price-separator">-</span>
+                            <div class="price-input-wrapper">
+                                <span class="price-prefix">$</span>
+                                <input type="number" class="price-input" id="maxInput" value="350" min="0" max="500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-title">SIZE</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Small</span>
+                        <span class="filter-count">(28)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Medium</span>
+                        <span class="filter-count">(45)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Large</span>
+                        <span class="filter-count">(42)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">X-Large</span>
+                        <span class="filter-count">(31)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-title">BRAND</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox checked"></div>
+                        <span class="filter-label">VICEGRIP</span>
+                        <span class="filter-count">(156)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">Partner Brands</span>
+                        <span class="filter-count">(91)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-group-title">RATING</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">⭐⭐⭐⭐⭐ 5 Stars</span>
+                        <span class="filter-count">(124)</span>
+                    </label>
+                    <label class="filter-option">
+                        <div class="filter-checkbox"></div>
+                        <span class="filter-label">⭐⭐⭐⭐ 4+ Stars</span>
+                        <span class="filter-count">(203)</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Products Container -->
+        <div class="products-container">
+            <div class="product-grid" id="productGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge">BESTSELLER</span>
+                        <span class="product-badge sale">-25%</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>GLOVES 1</text></svg>" alt="Product" class="product-image">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%23222' width='300' height='300'/><text fill='%23777' x='50%' y='50%' text-anchor='middle' dy='.3em'>GLOVES ALT</text></svg>" alt="Product Alt" class="product-image-alt">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">STRIKING</div>
+                        <h3 class="product-title">Venom Strike Pro Gloves</h3>
+                        <p class="product-description">Professional-grade boxing gloves with maximum wrist support and impact absorption.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(342)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$112</span>
+                            <span class="price-original">$149</span>
+                            <span class="price-save">SAVE 25%</span>
+                        </div>
+                        <div class="product-variants">
+                            <div class="variant-color" style="background: #000;"></div>
+                            <div class="variant-color" style="background: #8B0000;"></div>
+                            <div class="variant-color" style="background: #FFF;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge new">NEW</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>SHORTS</text></svg>" alt="Product" class="product-image">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%23222' width='300' height='300'/><text fill='%23777' x='50%' y='50%' text-anchor='middle' dy='.3em'>SHORTS ALT</text></svg>" alt="Product Alt" class="product-image-alt">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">APPAREL</div>
+                        <h3 class="product-title">Predator Fight Shorts</h3>
+                        <p class="product-description">Lightweight, flexible fight shorts with reinforced stitching and moisture-wicking fabric.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(89)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$89</span>
+                        </div>
+                        <div class="product-variants">
+                            <div class="variant-color" style="background: #000;"></div>
+                            <div class="variant-color" style="background: #333;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge">LIMITED</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>SHIN GUARDS</text></svg>" alt="Product" class="product-image">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%23222' width='300' height='300'/><text fill='%23777' x='50%' y='50%' text-anchor='middle' dy='.3em'>GUARDS ALT</text></svg>" alt="Product Alt" class="product-image-alt">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">PROTECTIVE</div>
+                        <h3 class="product-title">Titanium Shin Guards</h3>
+                        <p class="product-description">Ultimate protection with lightweight titanium-reinforced padding and secure straps.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(156)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$119</span>
+                            <span class="price-original">$139</span>
+                        </div>
+                        <div class="product-variants">
+                            <div class="variant-color" style="background: #000;"></div>
+                            <div class="variant-color" style="background: #8B0000;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More products would continue... -->
+                <!-- Adding 5 more for demo -->
+                <div class="product-card">
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>HEADGEAR</text></svg>" alt="Product" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">PROTECTIVE</div>
+                        <h3 class="product-title">Guardian Headgear Pro</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(201)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$129</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge sale">-30%</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>WRAPS</text></svg>" alt="Product" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">ACCESSORIES</div>
+                        <h3 class="product-title">Pro Hand Wraps (3-Pack)</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(445)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$21</span>
+                            <span class="price-original">$30</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge new">NEW</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>RASHGUARD</text></svg>" alt="Product" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">APPAREL</div>
+                        <h3 class="product-title">Compression Rashguard</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(67)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$59</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>HEAVY BAG</text></svg>" alt="Product" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">TRAINING</div>
+                        <h3 class="product-title">100LB Heavy Bag</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(89)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$249</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="product-badge">PRO CHOICE</span>
+                    </div>
+                    <button class="product-wishlist">♡</button>
+                    <div class="product-image-container">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect fill='%231a1a1a' width='300' height='300'/><text fill='%23666' x='50%' y='50%' text-anchor='middle' dy='.3em'>PADS</text></svg>" alt="Product" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                            <button class="quick-view-btn">👁</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">TRAINING</div>
+                        <h3 class="product-title">Focus Mitts Pro Set</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(178)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">$89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More -->
+            <div class="load-more">
+                <button class="load-more-btn">LOAD MORE PRODUCTS</button>
+                <div class="load-progress">Showing 9 of 247 products</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle filters
+        function toggleFilters() {
+            const sidebar = document.getElementById('filterSidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        // Toggle filter checkboxes
+        document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('checked');
+            });
+        });
+        
+        // Toggle view mode
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const grid = document.getElementById('productGrid');
+                if (this.textContent === '☰') {
+                    grid.classList.add('list-view');
+                } else {
+                    grid.classList.remove('list-view');
+                }
+            });
+        });
+        
+        // Wishlist toggle
+        document.querySelectorAll('.product-wishlist').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.textContent = this.textContent === '♡' ? '♥' : '♡';
+                this.style.color = this.textContent === '♥' ? 'var(--vg-blood)' : '';
+            });
+        });
+        
+        // Price Range Slider Functionality
+        const priceMin = document.getElementById('priceMin');
+        const priceMax = document.getElementById('priceMax');
+        const minInput = document.getElementById('minInput');
+        const maxInput = document.getElementById('maxInput');
+        const minValue = document.getElementById('minValue');
+        const maxValue = document.getElementById('maxValue');
+        const priceRange = document.getElementById('priceRange');
+        
+        function updatePriceRange() {
+            let min = parseInt(priceMin.value);
+            let max = parseInt(priceMax.value);
+            
+            // Prevent overlap
+            if (min > max - 10) {
+                if (event.target.id === 'priceMin') {
+                    priceMin.value = max - 10;
+                    min = max - 10;
+                } else {
+                    priceMax.value = min + 10;
+                    max = min + 10;
+                }
+            }
+            
+            // Update display values
+            minValue.textContent = `${min}`;
+            maxValue.textContent = `${max}`;
+            minInput.value = min;
+            maxInput.value = max;
+            
+            // Update the colored range bar
+            const percentMin = (min / 500) * 100;
+            const percentMax = (max / 500) * 100;
+            priceRange.style.left = `${percentMin}%`;
+            priceRange.style.width = `${percentMax - percentMin}%`;
+        }
+        
+        // Add event listeners for sliders
+        priceMin.addEventListener('input', updatePriceRange);
+        priceMax.addEventListener('input', updatePriceRange);
+        
+        // Add event listeners for number inputs
+        minInput.addEventListener('change', function() {
+            let value = parseInt(this.value);
+            if (value < 0) value = 0;
+            if (value > 490) value = 490;
+            priceMin.value = value;
+            updatePriceRange();
+        });
+        
+        maxInput.addEventListener('change', function() {
+            let value = parseInt(this.value);
+            if (value > 500) value = 500;
+            if (value < 10) value = 10;
+            priceMax.value = value;
+            updatePriceRange();
+        });
+        
+        // Initialize price range
+        updatePriceRange();
+    </script>
+</body>
+</html>
